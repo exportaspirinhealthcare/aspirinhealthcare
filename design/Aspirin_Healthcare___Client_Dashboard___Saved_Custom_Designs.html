@@ -1,0 +1,1941 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aspirin Healthcare — Client Dashboard &amp; Saved Custom Designs</title>
+  <meta name="description" content="Manage your saved 3D private-label pharmaceutical pack designs, track CTD dossier registrations, and monitor GMP production batches.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ba7ac5607b8c0094===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-navy': '#061A3A',
+        'clinical-teal': '#00A83E',
+        'on-clinical-teal': '#2A2A2A',
+        'cta-amber': '#F59E0B',
+        'on-cta-amber': '#2A1700',
+        'clinical-white': '#FFFFFF',
+        'teal-tint': '#C7FFC4',
+        'teal-deep': '#006E26',
+        'navy-elevated': '#0D2752',
+        'navy-border': '#2B518E',
+        'success': '#00A83E',
+        'on-success': '#2A2A2A',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#113B7A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A41',
+        'light-secondary': '#006E26',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C7FFC4',
+        'light-on-secondary-container': '#003910',
+        'light-surface': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-on-surface-variant': '#434750',
+        'light-outline': '#747781',
+        'light-outline-variant': '#C4C6D2',
+        'dark-primary': '#ADC6FF',
+        'dark-on-primary': '#002E69',
+        'dark-primary-container': '#113B7A',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#58E06E',
+        'dark-on-secondary': '#003910',
+        'dark-secondary-container': '#006E26',
+        'dark-on-secondary-container': '#C7FFC4',
+        'dark-surface': '#061A3A',
+        'dark-surface-container-lowest': '#031129',
+        'dark-surface-container-low': '#0D2752',
+        'dark-surface-container': '#113B7A',
+        'dark-surface-container-high': '#1F4584',
+        'dark-on-surface': '#F8F9FF',
+        'dark-on-surface-variant': '#D3E4FE',
+        'dark-outline': '#8D909B',
+        'dark-outline-variant': '#2B518E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'stage-morph': '500ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'stage-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'stage-morph': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-midnight-navy text-dark-on-surface font-body antialiased selection:bg-clinical-teal selection:text-on-clinical-teal pb-24">
+
+  <!-- Sticky Global B2B Header (Matched Shell) -->
+  <header class="sticky top-0 z-50 bg-midnight-navy/90 backdrop-blur-md border-b border-dark-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-xl h-20 flex items-center justify-between gap-gutter-lg">
+      <a href="../home/HomePage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal rounded">
+        <div class="bg-clinical-white px-3 py-1.5 rounded flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdak3jQIP_jpVuCMNemhEKJZ-wy9P0mpTwXgYFFu222A3olP-gahMs48ch_bCMdeDKEptQFKNpqXAG_xIluxNVxEOBQaNw4a_Q9Rs586ACkTvq1O1YcSfKVswE2SBsNHmoVTOZHo0NQk9v0PsCbePryUoRFT_LXCFomPXph1EmQ02VHjufNVp2d_2Ai4MQxzStqOGeKIwCfadZtadzTq19EizY3QlRoQQx8dvdnI-8S38xfwQpwChgWNZ00g" alt="Aspirin Healthcare" class="h-9 w-auto object-contain" data-stitch-original-src="09baecaa0f0e2899===../../images/aspirin_logo_clean.png">
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg">
+        <a href="../home/HomePage.html" class="whitespace-nowrap font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Home</span>
+        </a>
+        <a href="../products/ProductExplorer3D.html" class="whitespace-nowrap font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">3D Product Explorer</span>
+        </a>
+        <a href="../dashboard/ClientDashboard.html" class="whitespace-nowrap font-label text-label-lg text-dark-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Client Dashboard</span>
+        </a>
+        <a href="../quality/QualityGMP.html" class="whitespace-nowrap font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Quality &amp; GMP</span>
+        </a>
+        <a href="../catalog/ProductList.html" class="whitespace-nowrap font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Product List</span>
+        </a>
+        <a href="../contact/ContactUs.html" class="whitespace-nowrap font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Contact Us</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md">
+        <div class="hidden sm:flex items-center gap-gutter-xs px-2.5 py-1.5 rounded bg-dark-surface-container-low border border-dark-outline-variant" role="group" aria-label="Language selector">
+          <span class="material-symbols-outlined text-[16px] text-clinical-teal" aria-hidden="true">language</span>
+          <select id="lang-switcher" aria-label="Select site language" class="bg-transparent border-0 p-0 pr-5 font-mono text-mono-sm text-dark-on-surface focus:ring-0 cursor-pointer">
+            <option value="en" class="bg-midnight-navy text-dark-on-surface">EN</option>
+            <option value="fr" class="bg-midnight-navy text-dark-on-surface">FR</option>
+            <option value="es" class="bg-midnight-navy text-dark-on-surface">ES</option>
+            <option value="pt" class="bg-midnight-navy text-dark-on-surface">PT</option>
+            <option value="ru" class="bg-midnight-navy text-dark-on-surface">RU</option>
+          </select>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openQuoteModal(&#39;Partner Dashboard Batch Quote&#39;)" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-cta-amber text-on-cta-amber font-label text-label-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clinical-teal">
+          <span data-design-text-token="label-lg">Request a Quote</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-screen">
+
+    <!-- 1. PARTNER WORKSPACE HEADER & KPI STRIP (Midnight Navy) -->
+    <section class="bg-midnight-navy py-section-sm md:py-gutter-xl border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="partner-portal-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">B2B PARTNER PORTAL · MEDLINK PHARMA IMPORTS (WEST AFRICA)</span>
+              <span id="partner-auth-pill" class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-sm">VERIFIED PARTNER</span>
+            </div>
+            <h1 data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface text-balance">
+              Client Dashboard &amp; Saved Designs
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Review your saved 3D private-label packaging concepts, inspect live 3D mockups, track CTD registration dossiers, and request production batch quotes.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="partner-auth-btn" onclick="openPartnerModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-clinical-teal transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vpn_key</span>
+              <span id="partner-auth-btn-label" data-design-text-token="label-lg">Switch Partner / Lock</span>
+            </button>
+            <a href="../products/ProductExplorer3D.html#private-label-studio" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded bg-clinical-teal text-on-clinical-teal font-label text-label-lg hover:-translate-y-0.5 transition-transform">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_box</span>
+              <span data-design-text-token="label-lg">Create New 3D Design</span>
+            </a>
+            <a href="../products/ProductExplorer3D.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-3 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-clinical-teal transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">view_in_ar</span>
+              <span data-design-text-token="label-lg">3D Product Explorer</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Glanceable KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Saved 3D Designs</span>
+              <span class="material-symbols-outlined text-[20px] text-clinical-teal" aria-hidden="true">deployed_code</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span id="kpi-saved-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">4</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">Ready for Print</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Active CTD Dossiers</span>
+              <span class="material-symbols-outlined text-[20px] text-dark-primary" aria-hidden="true">folder_check</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">4</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">M1–M5 Filed</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">GMP Batches in Progress</span>
+              <span class="material-symbols-outlined text-[20px] text-cta-amber" aria-hidden="true">precision_manufacturing</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">2</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">QC Release Pending</span>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Next Export Dispatch</span>
+              <span class="material-symbols-outlined text-[20px] text-clinical-teal" aria-hidden="true">local_shipping</span>
+            </div>
+            <div class="flex items-baseline gap-gutter-sm">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">14d</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">Dakar / Banjul</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. SAVED CUSTOM 3D DESIGNS & LIVE 3D INSPECTOR (Clinical White) -->
+    <section id="saved-designs-section" class="bg-light-surface text-light-on-surface py-section-sm md:py-gutter-xl border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- Filter & Search Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PRIVATE LABEL LIBRARY · SAVED CONCEPTS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Your Saved Custom 3D Designs
+            </h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <div class="flex flex-wrap gap-gutter-xs" role="tablist" aria-label="Filter saved designs by pack type">
+              <button type="button" onclick="filterSavedDesigns(&#39;all&#39;, this)" class="dash-filter-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm">All</button>
+              <button type="button" onclick="filterSavedDesigns(&#39;carton-blister&#39;, this)" class="dash-filter-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Blister Carton</button>
+              <button type="button" onclick="filterSavedDesigns(&#39;vial-carton&#39;, this)" class="dash-filter-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Vial + Carton</button>
+              <button type="button" onclick="filterSavedDesigns(&#39;ampoule-box&#39;, this)" class="dash-filter-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Ampoule Box</button>
+              <button type="button" onclick="filterSavedDesigns(&#39;gummies-jar&#39;, this)" class="dash-filter-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">Nutraceutical Jar</button>
+            </div>
+            <div class="relative">
+              <label for="dash-search" class="sr-only">Search saved designs</label>
+              <input id="dash-search" type="search" oninput="renderSavedDesigns()" placeholder="Search brand or generic..." class="w-full sm:w-56 rounded border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-light-primary px-3 py-1.5">
+            </div>
+          </div>
+        </div>
+
+        <!-- 12-col Split: Saved Designs Grid (7 cols) + Pinned Live 3D Inspector (5 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Saved Designs Cards -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <div id="dash-designs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+              <!-- Populated by JS -->
+            </div>
+            <div id="dash-show-all-wrap" class="flex items-center justify-between pt-gutter-xs">
+              <span id="dash-count-summary" class="font-mono text-mono-sm text-light-on-surface-variant">Showing 6 of 22 products</span>
+              <button type="button" id="dash-show-all-btn" onclick="toggleShowAllDesigns()" class="px-4 py-2 rounded bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-primary hover:border-light-primary transition-colors">
+                Show All 22 Products
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Pinned Live 3D Pack Inspector -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 rounded-lg bg-midnight-navy text-dark-on-surface border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-clinical-teal"></span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">LIVE 3D PREVIEW · DRAG TO ROTATE</span>
+              </div>
+              <span id="dash-3d-status" data-design-text-token="mono-sm" class="px-2 py-0.5 rounded-full bg-dark-surface-container text-dark-on-surface font-mono text-mono-sm">APPROVED</span>
+            </div>
+
+            <div class="relative rounded-md bg-dark-surface-container-low border border-dark-outline-variant overflow-hidden min-h-[300px]">
+              <canvas id="dash-3d-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-start pointer-events-none">
+                <span id="dash-3d-brand-hud" data-design-text-token="mono-sm" class="px-2.5 py-1 rounded bg-midnight-navy/85 border border-dark-outline-variant font-mono text-mono-sm text-dark-on-surface">
+                  TELMI-ASPIRIN 40
+                </span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 id="dash-3d-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">TELMI-ASPIRIN 40</h3>
+              <p id="dash-3d-meta" data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Telmisartan Tablets USP 40 mg · 15 x 2 Alu-Alu Blister</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+              <button type="button" onclick="openQuoteModal(&#39;Batch Order for Saved Design: &#39; + document.getElementById(&#39;dash-3d-title&#39;).textContent)" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded bg-cta-amber text-on-cta-amber font-label text-label-lg hover:opacity-95">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">request_quote</span>
+                <span data-design-text-token="label-lg">Request Batch Quote</span>
+              </button>
+              <a id="dash-edit-studio-link" href="../products/ProductExplorer3D.html?product=design-telmi40#private-label-studio" class="inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-clinical-teal">
+                <span data-design-text-token="label-lg">Edit in Studio</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2B. HD CLEAR-BACKGROUND STUDIO PRODUCT GALLERY (Clinical White) -->
+    <section id="hd-product-gallery" class="bg-light-surface text-light-on-surface py-section-sm md:py-gutter-xl border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">HIGH-DEFINITION STUDIO PACK RENDERS · CLEAR WHITE BACKGROUND</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Aspirin Healthcare Branded Portfolio (HD + 3D)
+            </h2>
+          </div>
+          <a href="../catalog/ProductList.html" class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 self-start md:self-auto">
+            <span>Browse Full 300+ Formulation List</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBItcCgi980RHe2XeMnRFWPLswTTeGQsrIz-08kY0at7xqVEcZybVeOvZknHnab2LzPUPAYhajdT14ecCjJxfwCfAeO5PPiQflsHxYR1i6qwuPzYjXzbDZFOPubrPNH7QeLFTnaIvXxe7AM60E5pToTo0MLd67rVO-EiveN2WjTW1CETCDw5Nyf-epUPURXKST3pTDhrrCnnnTSOBxTRtng4vWe1xVwFLsrTSbelF_NZRa8irKMxcITMhbKCrke8dzg_w" alt="Acetspin-325 and Paraspin-500 HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="e74eae28dab33d4b===../../images/prod_hd_paraspin_acetspin.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">FEVER &amp; PAIN RELIEF</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Acetspin-325 &amp; Paraspin-500</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Acetaminophen 325 mg · Paracetamol 500 mg (10x10)</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-paraspin500&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: Acetspin-325 / Paraspin-500&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkrboD-zD9sAr1rDCQOusLNdElT5EPX6pibXfElFnhDXQau1yDfE4JpyvIo4wmk2SzC0fsh--92C23lp2Akk_pzssmtpyb_ma8ErrsrcdeOMRnAGkTIO8pSsVguiqZD5CmyoPq5OGJ69fUHM-y0zTpT6GuYxOUzSI0B9m209eeBiNja92aaZFc7n9gZWXlF6J90ux19KMsSsTA1Bbf4KRXTBGbDWNHUi1Ee8F9-DzogcK0uELj5hAoWtFCEmq4vr61" alt="OMESPIN-20 and Diospin-50 HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="14905ca577bac09c===../../images/prod_hd_omespin_diospin.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">GASTRO &amp; ANALGESIC</span>
+              <h3 class="font-title text-title-md text-light-on-surface">OMESPIN-20 &amp; Diospin-50</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Omeprazole 20 mg BP · Diclofenac Sodium 50 mg</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-omespin20&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: OMESPIN-20 / Diospin-50&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOQeZconjhF-IAvtfov-uiMfdk1K8qTcSl5bwvuT7yGuVNOTGtxJpcugm4up4d3gn-c_tSrNLvOBLGvToRYT0eXwq3QY_6wAyzpcn3ppk9d_ELwzTlT6_cwFcEKNmETpcRNcxnhxYDfpHAziPm1E_j3dz5NPCPw_qOfTYR88HjLJ1xlt3j_FXwJ6VW3T8oyLJsJX1uV2G1p7nE2GiLNt2FEiA2J1VFFf7_zTy07xSX9t97A2AX2RX_kU5Cjt_rlbSF" alt="Atrospin-40 and Atrospin-a 10/75 HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="547fc6f43470de80===../../images/prod_hd_atrospin_series.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">CARDIOVASCULAR / LIPID</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Atrospin-40 &amp; Atrospin-a 10/75</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Atorvastatin 10/40 mg &amp; Aspirin 75 mg Capsules</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-atrospin40&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: Atrospin Series&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMViLG0BRhzfrvGYPvp_aC605gfJ-sIlH9hYLn6CZW24A4Emo2o8ah1OwBs5fSdRAienGekI4sjt6EJHYaeJcjrebpIPz0EcaKeeeN5KdBSMXSusszIXEMzl8UfbZSuOU_Eld6JuO7I5GihVZZZAUvCu95Kk6-Odqj-TMs7O1L_242giR5hT71NzqtR209-Ew9iOa2mjjgKp59nniZMZnAvyVkxMiNFXz28ESMe_zdssKGXhA1gM_T5FNuknQ21n0KZ3g" alt="Nifespin-20 and Chlospin-250 HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="53662ae7ebcd6f4f===../../images/prod_hd_nifespin_chlospin.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">ANTIHYPERTENSIVE &amp; ANTIMALARIAL</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Nifespin-20 &amp; Chlospin-250</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Nifedipine SR 20 mg · Chloroquine Phosphate 250 mg</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-nifespin20&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: Nifespin-20 / Chlospin-250&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBeIM0DhYjnevM8w2SCvl7fBiRrfsynWbeGFatdwIj_Fz9_LBDTjszIVtb0CUGQQn3Q1bjrevLVXy4Ax11GU8diSU5f4C87DaTvr9RE_Kol-9VU08YqoW9JKYqlQt-0_fHmnn5mChIwE0Ab1wYyUthwXUCoi8TAJveLF4jGM5TRDvzZe_JeQaKozulfKN2qioPf91EapD740X2v0p-XplTKg9wLyPDZMhQN-hsOJm7-FXGfNUGhw72kszjnpQ" alt="Artespin 60 Artesunate Injection HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="22ec98d87d9ca4f1===../../images/prod_hd_artespin_60.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">STERILE ANTIMALARIAL</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Artespin 60 Injection</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Artesunate 60 mg Vial + 2 Solvent Ampoules (IM/IV)</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-artespin60&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: Artespin 60 Injection&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCn1eF-c9tFXCej0_Ps_77TuZzNOG74X3fHnuxhoapyYYgDz5RNVD1Qgc8dKewtE13JEsRbplAnBtOLTIbOg9kgiyZGBSqFyZPlrgN6mniCyRH5N75v7jAy5oPm5ScGtodbOUfYW_EHVqjf4QWpQVUbzceaEAfh9zfVxmBP098oPw3jgCfTGOkwU2iWcyGDeOcUVjtUo5R3ThmMk574iWc27qnNjipp5867p35kHme8tdpSevHjL1143CfiJlE" alt="Albespin Albendazole Oral Suspension HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="a291ca928199864d===../../images/prod_hd_albespin_200.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">ANTHELMINTIC SUSPENSION</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Albespin 200 mg/5 mL</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Albendazole Oral Suspension · 10 mL Bottle + Carton</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-albespin&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: Albespin 200mg/5mL&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCWEmmCcHpkp82_o8rfyfgsmwoyHYvyuK17MqkkZa9uvfx0qqDlJKbhdjknDbjscd6GXajSrH4EKzkeVHTOemmfUtI5G0BVg1hATCJZn15tdHaDnASXvYkPsmtiAXg3u9ouyUP7pSIzusUIr4qGr1N9pRe4SEkIk08Ykq4Yg0XfPn5_PEfbFEH9Ct9WSngExAFyjDb6mv3SGv6ua0FObrZ4-xtdXsDxIl06jOBn5Cr79a3QrE30CudCHZvdNftYbF8SwQ" alt="Moxypin-CV 625 mg and Clarispin 500 mg HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="c7384b7be93d8ffb===../../images/prod_hd_moxypin_clarispin.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">BETA-LACTAM &amp; MACROLIDE</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Moxypin-CV 625 &amp; Clarispin 500</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Amoxycillin Clavulanate 625 mg · Clarithromycin 500 mg</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-moxypin&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: Moxypin-CV 625 / Clarispin 500&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-clinical-white border border-light-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <div class="rounded bg-clinical-white border border-light-outline-variant/40 overflow-hidden aspect-[4/3] flex items-center justify-center p-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBw9yxKSbi3KsBUsLKri5JHqnAwyHJeE9gq6ekqRmWsCd2jMD5Re6pcQ3Nj_VUVftQ9_zj7gGvFtXFEfAJe1_qb_ydkcaRCje-qraLkg_yMAweOjFtaWuUeii8A0khorcTaIaYc-kcH0bmneJ_dZVfD61yX-6r69H5My20LvCpvjsJ2A92_oGKLtHqUH4BkHMLxNfn2TsSEWXdtJ90gpUR-_gOtNHDMMvvwzZwjTXAVSkDVBpaOMYhbBtQ" alt="Orcy 500mg Vitamin-C Chewable Tablets HD clear-background studio render" class="w-full h-full object-contain" data-stitch-original-src="32d649d7b1b13130===../../images/prod_hd_orcy_500.jpg">
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-secondary">NUTRACEUTICAL · VITAMIN C</span>
+              <h3 class="font-title text-title-md text-light-on-surface">Orcy 500 mg Chewable</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">Vitamin-C 500 mg Orange Chewable Tablets (10x10)</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1">
+              <button type="button" onclick="inspectAndScrollTo3D(&#39;design-orcy500&#39;)" class="flex-1 py-2 px-3 rounded bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95">View in 3D</button>
+              <button type="button" onclick="openQuoteModal(&#39;HD Pack Quote: Orcy 500mg Vitamin-C&#39;)" class="py-2 px-3 rounded border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low">Quote</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CTD DOSSIER & PRODUCTION TRACKER (Midnight Navy) -->
+    <section class="bg-midnight-navy py-section-sm md:py-gutter-xl border-b border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-secondary">REGULATORY &amp; EXPORT PIPELINE</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+              CTD Dossier &amp; Batch Release Status
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Updated 2026-12-19 · WHO-GMP Compliant</span>
+            <button type="button" id="dossier-lock-toggle" onclick="togglePartnerLock()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-clinical-teal transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+              <span id="dossier-lock-toggle-label">Preview Locked View</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Locked State Card (visible when Partner Portal is locked) -->
+        <div id="dossier-locked-card" hidden class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md max-w-2xl">
+            <div class="w-12 h-12 rounded-md bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center shrink-0 text-cta-amber">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-cta-amber">CONFIDENTIAL PARTNER ACCESS REQUIRED</span>
+              <h3 class="font-headline text-headline-sm text-dark-on-surface">Sign In with Your Partner Access Code</h3>
+              <p class="font-body text-body-md text-dark-on-surface-variant">
+                CTD dossier filing stages, MoH registration numbers, and batch QC release dates are restricted to verified B2B importers. Enter your Partner Access Code to view your company&#39;s live pipeline.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+            <button type="button" onclick="openPartnerModal()" class="inline-flex items-center gap-gutter-xs px-5 py-3 rounded bg-clinical-teal text-on-clinical-teal font-label text-label-lg hover:-translate-y-0.5 transition-transform">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">vpn_key</span>
+              <span>Unlock Partner Portal</span>
+            </button>
+            <button type="button" onclick="openQuoteModal(&#39;Request Partner Portal Access Code&#39;)" class="inline-flex items-center gap-gutter-xs px-4 py-3 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface font-label text-label-lg hover:border-clinical-teal">
+              <span>Request Access Code</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="dossier-table-wrap" class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+                <th class="px-gutter-lg py-3.5 font-label text-label-sm text-dark-on-surface-variant">Brand &amp; Formulation</th>
+                <th class="px-gutter-lg py-3.5 font-label text-label-sm text-dark-on-surface-variant">Target Authority</th>
+                <th class="px-gutter-lg py-3.5 font-label text-label-sm text-dark-on-surface-variant">CTD Modules</th>
+                <th class="px-gutter-lg py-3.5 font-label text-label-sm text-dark-on-surface-variant">Current Stage</th>
+                <th class="px-gutter-lg py-3.5 font-label text-label-sm text-dark-on-surface-variant text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="dossier-table-body" class="divide-y divide-dark-outline-variant font-body text-body-md">
+              <tr>
+                <td class="px-gutter-lg py-4">
+                  <span class="block font-title text-title-md text-dark-on-surface">DICLOFIN 75 mg/3 mL</span>
+                  <span class="block font-mono text-mono-sm text-dark-on-surface-variant">10 x 3 mL Ampoules · FR/EN</span>
+                </td>
+                <td class="px-gutter-lg py-4 text-dark-on-surface">Senegal (ARP) &amp; Gambia (MCA)</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-dark-secondary">M1–M5 Complete</td>
+                <td class="px-gutter-lg py-4">
+                  <span class="px-2.5 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-sm">Registered · Batch Ready</span>
+                </td>
+                <td class="px-gutter-lg py-4 text-right">
+                  <button type="button" onclick="openQuoteModal(&#39;Reorder DICLOFIN 75 mg/3 mL (Senegal/Gambia)&#39;)" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-clinical-teal">
+                    Reorder Batch
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-4">
+                  <span class="block font-title text-title-md text-dark-on-surface">AZITHRO-ASP 500</span>
+                  <span class="block font-mono text-mono-sm text-dark-on-surface-variant">Sterile Vial + 10 mL WFI</span>
+                </td>
+                <td class="px-gutter-lg py-4 text-dark-on-surface">Ethiopia (EFDA)</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-dark-secondary">M1–M5 Filed</td>
+                <td class="px-gutter-lg py-4">
+                  <span class="px-2.5 py-1 rounded-full bg-dark-primary-container text-dark-on-primary-container font-mono text-mono-sm">Artwork &amp; QC Release</span>
+                </td>
+                <td class="px-gutter-lg py-4 text-right">
+                  <button type="button" onclick="openQuoteModal(&#39;Dossier Status: AZITHRO-ASP 500 (EFDA)&#39;)" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-clinical-teal">
+                    Request COA
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-gutter-lg py-4">
+                  <span class="block font-title text-title-md text-dark-on-surface">TELMI-ASPIRIN 40</span>
+                  <span class="block font-mono text-mono-sm text-dark-on-surface-variant">15 x 2 Alu-Alu Blister</span>
+                </td>
+                <td class="px-gutter-lg py-4 text-dark-on-surface">Cambodia (DDF)</td>
+                <td class="px-gutter-lg py-4 font-mono text-mono-sm text-dark-secondary">M1–M5 Approved</td>
+                <td class="px-gutter-lg py-4">
+                  <span class="px-2.5 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-sm">In Production</span>
+                </td>
+                <td class="px-gutter-lg py-4 text-right">
+                  <button type="button" onclick="openQuoteModal(&#39;Dispatch Update: TELMI-ASPIRIN 40 (Cambodia)&#39;)" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-clinical-teal">
+                    Track Dispatch
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Partner Testimonials & Global Client Trust (Clinical White) -->
+    <section id="testimonials-section" class="bg-light-surface text-light-on-surface py-section-lg border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">GLOBAL PARTNER TESTIMONIALS</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Trusted by Importers &amp; Private Label Brands
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">38+ Active Export Countries</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">WEST AFRICA · SENEGAL</span>
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">verified</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">
+                “Aspirin Healthcare delivered our bilingual French/English CTD dossiers and free MoH samples on schedule. Consolidating our ampoules, tablets, and LVP infusions into one FCL cut our landed freight cost significantly.”
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface">Dr. Amadou Diallo</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Managing Director · MedLink Pharma Imports</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm">EAST AFRICA · ETHIOPIA</span>
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">verified</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">
+                “Their regulatory team guided our EFDA submission from M1–M5 compilation through artwork approval. Every sterile vial batch arrives with complete COA and Zone IVb stability documentation.”
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface">Selamawit Bekele</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Head of Regulatory &amp; Tenders · Addis Care Distribution</span>
+            </div>
+          </article>
+
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-mono-sm">SE ASIA · CAMBODIA</span>
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">verified</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface">
+                “The 3D Private Label Studio let our marketing team approve carton and blister artwork in days instead of weeks. We launched our Telmisartan and Probiotic Gummies line under one roof.”
+              </p>
+            </div>
+            <div class="pt-gutter-md border-t border-light-outline-variant flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-light-on-surface">Sokha Vann</span>
+              <span class="font-body text-body-md text-light-on-surface-variant">Procurement Lead · Mekong Health Group</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- B2B Footer (Matched Shell) -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface-variant border-t border-dark-outline-variant pt-gutter-xl pb-24">
+    <div class="max-w-7xl mx-auto px-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+      <!-- HQ Address -->
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Aspirin Healthcare</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          <strong class="text-dark-on-surface">Headquarter Address:</strong><br>
+          Office No. 237, 2nd Floor, Fortune Gateway, opp. Central Supermarket, TP 13, Chhani Jakatnaka, Vadodara, Gujarat 390024
+        </p>
+      </div>
+
+      <!-- WhatsApp & Contact Numbers -->
+      <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-clinical-teal">WHATSAPP &amp; CONTACT</span>
+        <a href="https://wa.me/918200123237" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-dark-on-surface hover:text-clinical-teal transition-colors">
+          WhatsApp / Tel: +91 82001 23237
+        </a>
+        <a href="https://wa.me/919313533838" target="_blank" rel="noopener noreferrer" class="font-body text-body-md text-dark-on-surface hover:text-clinical-teal transition-colors">
+          WhatsApp / Tel: +91 93135 33838
+        </a>
+      </div>
+
+      <!-- Official Email IDs -->
+      <div class="md:col-span-3 flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-clinical-teal">EMAIL DESK</span>
+        <a href="mailto:info@aspirinhealthcare.com" class="font-body text-body-md text-dark-on-surface hover:text-clinical-teal transition-colors">info@aspirinhealthcare.com</a>
+        <a href="mailto:export@aspirinhealthcare.com" class="font-body text-body-md text-dark-on-surface hover:text-clinical-teal transition-colors">export@aspirinhealthcare.com</a>
+        <a href="mailto:harshit@aspirinhealthcare.com" class="font-body text-body-md text-dark-on-surface hover:text-clinical-teal transition-colors">harshit@aspirinhealthcare.com</a>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="md:col-span-2 flex flex-col gap-gutter-xs font-label text-label-sm">
+        <span data-design-text-token="label-sm" class="font-mono text-mono-sm text-clinical-teal">QUICK LINKS</span>
+        <a href="../home/HomePage.html" class="hover:text-dark-on-surface">Home</a>
+        <a href="../products/ProductExplorer3D.html" class="hover:text-dark-on-surface">3D Product Explorer</a>
+        <a href="../dashboard/ClientDashboard.html" class="text-dark-secondary">Client Dashboard</a>
+        <a href="../quality/QualityGMP.html" class="hover:text-dark-on-surface">Quality &amp; GMP</a>
+        <a href="../catalog/ProductList.html" class="hover:text-dark-on-surface">Product List</a>
+        <a href="../contact/ContactUs.html" class="hover:text-dark-on-surface">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Quick-Contact & Quote Dock -->
+  <div class="fixed bottom-6 right-6 z-40 flex items-center gap-gutter-sm">
+    <a href="mailto:info@aspirinhealthcare.com,export@aspirinhealthcare.com" aria-label="Email Export Desk" class="w-12 h-12 rounded-full bg-dark-surface-container-low border border-dark-outline-variant text-dark-on-surface flex items-center justify-center shadow-lg hover:border-clinical-teal transition-colors">
+      <span class="material-symbols-outlined text-[20px]">mail</span>
+    </a>
+    <button type="button" onclick="openQuoteModal(&#39;Partner Dashboard Batch Quote&#39;)" class="inline-flex items-center gap-gutter-sm px-5 py-3 rounded-full bg-cta-amber text-on-cta-amber font-label text-label-lg shadow-xl hover:-translate-y-0.5 transition-transform">
+      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">request_quote</span>
+      <span data-design-text-token="label-lg">Request a Quote</span>
+    </button>
+  </div>
+
+  <!-- Pre-Filled Quote Modal -->
+  <div id="quote-modal" hidden class="fixed inset-0 z-50 bg-midnight-navy/80 backdrop-blur-md flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">B2B ENQUIRY DESK</span>
+          <h3 id="quote-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Request a Quote</h3>
+        </div>
+        <button type="button" onclick="closeQuoteModal()" aria-label="Close quote modal" class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <form onsubmit="handleQuoteSubmit(event)" class="flex flex-col gap-gutter-md">
+        <div>
+          <label for="q-scope" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Enquiry Scope / Saved Design</label>
+          <input id="q-scope" type="text" readonly class="w-full rounded border-light-outline-variant bg-light-surface-container-low font-mono text-mono-sm text-light-on-surface">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="q-company" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Company / Ministry</label>
+            <input id="q-company" type="text" required value="MedLink Pharma Imports" class="w-full rounded border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+          <div>
+            <label for="q-email" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Work Email</label>
+            <input id="q-email" type="email" required value="procurement@medlink-wa.com" class="w-full rounded border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+          </div>
+        </div>
+        <div>
+          <label for="q-notes" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Batch Volume / Target Country</label>
+          <textarea id="q-notes" rows="2" placeholder="e.g. 50,000 packs, Senegal + Gambia CTD dossier..." class="w-full rounded border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+          Send to CDMO &amp; Export Desk
+        </button>
+        <p id="quote-success-msg" hidden class="p-3 rounded bg-light-secondary-container text-light-on-secondary-container font-body text-body-md">
+          Request ready to send to <strong>info@aspirinhealthcare.com</strong> &amp; <strong>export@aspirinhealthcare.com</strong>.
+          <a id="quote-mailto-fallback" href="mailto:info@aspirinhealthcare.com,export@aspirinhealthcare.com" class="underline font-semibold ml-1">Open in Email Client</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Partner Access Code / Login Modal -->
+  <div id="partner-login-modal" hidden class="fixed inset-0 z-50 bg-midnight-navy/80 backdrop-blur-md flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="partner-modal-title">
+    <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">GATED CLIENT PORTAL</span>
+          <h3 id="partner-modal-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Partner Portal Sign-In</h3>
+        </div>
+        <button type="button" onclick="closePartnerModal()" aria-label="Close partner sign-in modal" class="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="handlePartnerLogin(event)" class="flex flex-col gap-gutter-md">
+        <div>
+          <label for="p-email" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Partner Business Email</label>
+          <input id="p-email" type="email" required value="procurement@medlink-wa.com" class="w-full rounded border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+        <div>
+          <label for="p-code" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Partner Access Code</label>
+          <input id="p-code" type="text" required value="MEDLINK-2026" placeholder="e.g., MEDLINK-2026" class="w-full rounded border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant">QUICK DEMO PARTNER PROFILES:</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="fillDemoPartner(&#39;procurement@medlink-wa.com&#39;, &#39;MEDLINK-2026&#39;)" class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-primary hover:border-light-primary">
+              MEDLINK-2026 (West Africa)
+            </button>
+            <button type="button" onclick="fillDemoPartner(&#39;regulatory@mekonghealth.kh&#39;, &#39;MEKONG-2026&#39;)" class="px-2.5 py-1 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-secondary hover:border-light-secondary">
+              MEKONG-2026 (SE Asia)
+            </button>
+          </div>
+        </div>
+
+        <p id="partner-login-error" hidden class="p-2.5 rounded bg-error-container text-on-error-container font-label text-label-sm">
+          Invalid access code. Use MEDLINK-2026, MEKONG-2026, or request a partner code below.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-gutter-sm pt-1">
+          <button type="submit" class="flex-1 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95">
+            Unlock Partner Dashboard
+          </button>
+          <button type="button" onclick="lockPartnerPortal(); closePartnerModal();" class="py-3 px-4 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
+            Lock Portal
+          </button>
+        </div>
+
+        <div class="text-center pt-1">
+          <button type="button" onclick="closePartnerModal(); openQuoteModal(&#39;Request New Partner Portal Access Code&#39;);" class="font-label text-label-sm text-light-primary hover:underline">
+            New Importer? Request a Partner Access Code
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SAVED_DESIGNS = [
+      {
+        id: 'design-telmi',
+        brand: 'TELMI-ASPIRIN 40',
+        generic: 'Telmisartan Tablets USP 40 mg',
+        pack: '15 x 2 Alu-Alu Blister',
+        packType: 'carton-blister',
+        primary: '#113B7A',
+        accent: '#00A83E',
+        layout: 'clinical-band',
+        lang: 'ASEAN / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-paraspin500',
+        brand: 'PARASPIN-500',
+        generic: 'Paracetamol 500 mg Tablet',
+        pack: '10 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#009E49',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'EXPORT / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-omespin20',
+        brand: 'OMESPIN-20',
+        generic: 'Omeprazole 20 mg BP Capsule',
+        pack: '10 x 10 Capsules',
+        packType: 'carton-blister',
+        primary: '#00A3E0',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'WHO-GMP / EN',
+        status: 'Ready for Dossier',
+        isDefault: true
+      },
+      {
+        id: 'design-artespin60',
+        brand: 'ARTESPIN 60',
+        generic: 'Artesunate 60 mg Injection',
+        pack: '1 Vial + 2 Ampoules Solvent',
+        packType: 'vial-carton',
+        primary: '#5B2168',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'IM / IV · EN',
+        status: 'In Production',
+        isDefault: true
+      },
+      {
+        id: 'design-albespin',
+        brand: 'ALBESPIN 200',
+        generic: 'Albendazole Oral Suspension 200 mg/5 mL',
+        pack: '10 mL Bottle + Carton',
+        packType: 'gummies-jar',
+        primary: '#009E49',
+        accent: '#D97706',
+        layout: 'clinical-band',
+        lang: 'FR / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-moxypin',
+        brand: 'MOXYPIN-CV 625',
+        generic: 'Amoxycillin & Clavulanate Tablets 625 mg',
+        pack: '2 x 6 Tablets',
+        packType: 'carton-blister',
+        primary: '#0082C9',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'BETA-LACTAM',
+        status: 'Ready for Dossier',
+        isDefault: true
+      },
+      {
+        id: 'design-acetspin325',
+        brand: 'ACETSPIN-325',
+        generic: 'Acetaminophen 325 mg Tablet',
+        pack: '10 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#008A3E',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'EXPORT / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-paraspinps',
+        brand: 'PARASPIN-PS',
+        generic: 'Paracetamol 325 mg + Diclofenac 50 mg',
+        pack: '10 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#E6007E',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'EXPORT / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-lopespin',
+        brand: 'LOPESPIN',
+        generic: 'Loperamide Hydrochloride 2 mg',
+        pack: '10 x 10 Capsules',
+        packType: 'carton-blister',
+        primary: '#EAB308',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'EXPORT / EN',
+        status: 'Ready for Dossier',
+        isDefault: true
+      },
+      {
+        id: 'design-diospin50',
+        brand: 'DIOSPIN-50',
+        generic: 'Diclofenac Sodium 50 mg Tablet',
+        pack: '10 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#8E24AA',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'EXPORT / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-atrospin10',
+        brand: 'ATROSPIN-10',
+        generic: 'Atorvastatin 10 mg Tablet',
+        pack: '1 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#6A1B9A',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'CARDIO / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-atrospin40',
+        brand: 'ATROSPIN-40',
+        generic: 'Atorvastatin 40 mg Tablet',
+        pack: '1 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#0D2B8C',
+        accent: '#00A83E',
+        layout: 'clinical-band',
+        lang: 'CARDIO / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-atrospina10',
+        brand: 'ATROSPIN-A 10/75',
+        generic: 'Atorvastatin 10 mg & Aspirin 75 mg',
+        pack: '1 x 10 Capsules',
+        packType: 'carton-blister',
+        primary: '#DC2626',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'CARDIO / EN',
+        status: 'Ready for Dossier',
+        isDefault: true
+      },
+      {
+        id: 'design-atrospina20',
+        brand: 'ATROSPIN-A 20/75',
+        generic: 'Atorvastatin 20 mg & Aspirin 75 mg',
+        pack: '1 x 10 Capsules',
+        packType: 'carton-blister',
+        primary: '#991B1B',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'CARDIO / EN',
+        status: 'Ready for Dossier',
+        isDefault: true
+      },
+      {
+        id: 'design-nifespin10',
+        brand: 'NIFESPIN-10',
+        generic: 'Nifedipine 10 mg Sustained Release',
+        pack: '1 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#EA580C',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'HTN / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-nifespin20',
+        brand: 'NIFESPIN-20',
+        generic: 'Nifedipine 20 mg Sustained Release',
+        pack: '1 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#C2410C',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'HTN / EN',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-cotrispin',
+        brand: 'COTRISPIN-480',
+        generic: 'Co-Trimoxazole 480 mg Tablet',
+        pack: '10 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#F97316',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'ANTIBIOTIC',
+        status: 'In Production',
+        isDefault: true
+      },
+      {
+        id: 'design-chlospin',
+        brand: 'CHLOSPIN-250',
+        generic: 'Chloroquine Phosphate 250 mg Tablet',
+        pack: '10 x 10 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#1E3A8A',
+        accent: '#00A83E',
+        layout: 'clinical-band',
+        lang: 'ANTIMALARIAL',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-fluspin',
+        brand: 'FLUSPIN-FORT',
+        generic: 'Paracetamol 150 + Caffeine 25 + ASA 150',
+        pack: '10 x 10 Tablets',
+        packType: 'carton-blister',
+        primary: '#E11D48',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'COLD & PAIN',
+        status: 'Ready for Dossier',
+        isDefault: true
+      },
+      {
+        id: 'design-contraspin',
+        brand: 'CONTRASPIN',
+        generic: 'Levonorgestrel & Ethinylestradiol IP',
+        pack: '10 x 1 x 21 Tablets',
+        packType: 'carton-blister',
+        primary: '#C026D3',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'HORMONAL',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-clarispin',
+        brand: 'CLARISPIN 500',
+        generic: 'Clarithromycin Tablets 500 mg',
+        pack: '1 x 6 Tablets',
+        packType: 'carton-blister',
+        primary: '#0369A1',
+        accent: '#113B7A',
+        layout: 'clinical-band',
+        lang: 'MACROLIDE',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-orcy500',
+        brand: 'ORCY 500MG',
+        generic: 'Vitamin-C 500 mg Chewable Tablets (Orange)',
+        pack: '10 x 10 Tablets',
+        packType: 'gummies-jar',
+        primary: '#F59E0B',
+        accent: '#EA580C',
+        layout: 'diagonal-split',
+        lang: 'NUTRACEUTICAL',
+        status: 'Artwork Approved',
+        isDefault: true
+      },
+      {
+        id: 'design-azithro',
+        brand: 'AZITHRO-ASP 500',
+        generic: 'Azithromycin Injection 500 mg',
+        pack: 'Sterile Vial + 10 mL WFI',
+        packType: 'vial-carton',
+        primary: '#113B7A',
+        accent: '#F59E0B',
+        layout: 'clinical-band',
+        lang: 'EFDA / EN',
+        status: 'In Production',
+        isDefault: true
+      },
+      {
+        id: 'design-diclofin',
+        brand: 'MEDLINK DICLO 75',
+        generic: 'Diclofenac Sodium Injection BP 75 mg/3 mL',
+        pack: '10 x 3 mL Ampoules',
+        packType: 'ampoule-box',
+        primary: '#B91C1C',
+        accent: '#00A83E',
+        layout: 'sterile-stripe',
+        lang: 'FR / EN',
+        status: 'Draft Concept',
+        isDefault: true
+      }
+    ];
+
+    const STORAGE_KEY = 'aspirin_saved_designs_v1';
+    let activeFilter = 'all';
+    let showAllDesigns = false;
+    let savedDesigns = [];
+    let selectedDesignId = null;
+    let dashStage = null;
+
+    function loadDesignsFromStorage() {
+      let stored = [];
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) stored = parsed;
+        }
+      } catch (e) {
+        stored = [];
+      }
+      savedDesigns = [...stored, ...DEFAULT_SAVED_DESIGNS];
+      if (!selectedDesignId && savedDesigns.length) {
+        selectedDesignId = savedDesigns[0].id;
+      }
+    }
+
+    function deleteCustomDesign(id) {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const next = Array.isArray(parsed) ? parsed.filter(d => d.id !== id) : [];
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch (e) { /* ignore opaque origin */ }
+      loadDesignsFromStorage();
+      renderSavedDesigns();
+    }
+
+    function createPackTexture(brand, generic, pack, primary, accent, layout, lang) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1024;
+      canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#F9FAFC';
+      ctx.fillRect(0, 0, 1024, 1024);
+
+      ctx.strokeStyle = 'rgba(17, 59, 122, 0.04)';
+      ctx.lineWidth = 2;
+      for (let y = 0; y < 1024; y += 32) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(1024, y);
+        ctx.stroke();
+      }
+
+      if (layout === 'clinical-band') {
+        ctx.fillStyle = primary;
+        ctx.fillRect(0, 0, 1024, 210);
+        ctx.fillStyle = accent;
+        ctx.fillRect(0, 210, 1024, 26);
+        ctx.fillStyle = primary;
+        ctx.fillRect(0, 960, 1024, 64);
+      } else if (layout === 'diagonal-split') {
+        ctx.fillStyle = primary;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(1024, 0);
+        ctx.lineTo(1024, 310);
+        ctx.lineTo(0, 185);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.moveTo(0, 845);
+        ctx.lineTo(1024, 715);
+        ctx.lineTo(1024, 1024);
+        ctx.lineTo(0, 1024);
+        ctx.closePath();
+        ctx.fill();
+      } else if (layout === 'sterile-stripe') {
+        ctx.fillStyle = primary;
+        for (let x = 0; x < 1024; x += 56) {
+          ctx.fillRect(x, 0, 28, 68);
+          ctx.fillRect(x, 956, 28, 68);
+        }
+        ctx.fillStyle = accent;
+        ctx.fillRect(0, 68, 1024, 16);
+      } else {
+        ctx.fillStyle = primary;
+        ctx.fillRect(0, 0, 1024, 170);
+        ctx.fillStyle = accent;
+        ctx.fillRect(710, 0, 314, 1024);
+      }
+
+      ctx.fillStyle = (layout === 'sterile-stripe') ? primary : '#FFFFFF';
+      ctx.font = 'bold 38px Inter, sans-serif';
+      ctx.fillText('ASPIRIN HEALTHCARE', 56, layout === 'sterile-stripe' ? 164 : 104);
+
+      ctx.strokeStyle = (layout === 'sterile-stripe') ? primary : '#113B7A';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(56, 280, 150, 44);
+      ctx.fillStyle = (layout === 'sterile-stripe') ? primary : '#113B7A';
+      ctx.font = 'bold 22px monospace';
+      ctx.fillText('WHO-GMP', 76, 310);
+
+      const maxWidth = (layout === 'bilingual-tender') ? 610 : 912;
+
+      function drawWrappedLines(text, x, startY, lineHeight, maxLines, fontSpec) {
+        ctx.font = fontSpec;
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        const lines = [];
+        let current = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = current ? current + ' ' + words[i] : words[i];
+          if (ctx.measureText(test).width <= maxWidth) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = words[i];
+            if (lines.length === maxLines - 1) {
+              const rest = [current, ...words.slice(i + 1)].join(' ');
+              current = rest;
+              break;
+            }
+          }
+        }
+        if (current) lines.push(current);
+        lines.slice(0, maxLines).forEach((ln, idx) => {
+          ctx.fillText(ln, x, startY + idx * lineHeight, maxWidth);
+        });
+        return lines.length;
+      }
+
+      ctx.fillStyle = (layout === 'sterile-stripe') ? primary : '#0B1C30';
+      const brandStr = brand || 'CUSTOM';
+      ctx.font = 'bold 72px Sora, sans-serif';
+      let brandLines = 1;
+      if (ctx.measureText(brandStr).width <= maxWidth) {
+        ctx.fillText(brandStr, 56, 440);
+      } else {
+        ctx.font = 'bold 56px Sora, sans-serif';
+        if (ctx.measureText(brandStr).width <= maxWidth) {
+          ctx.fillText(brandStr, 56, 435);
+        } else {
+          brandLines = drawWrappedLines(brandStr, 56, 405, 58, 2, 'bold 52px Sora, sans-serif');
+        }
+      }
+
+      ctx.fillStyle = '#334155';
+      const genericStr = generic || 'Pharmaceutical Formulation';
+      const genericY = brandLines > 1 ? 515 : 505;
+      drawWrappedLines(genericStr, 56, genericY, 42, 3, '600 32px Inter, sans-serif');
+
+      const packStr = pack || '10 x 10';
+      let packFontSize = 34;
+      ctx.font = `bold ${packFontSize}px Inter, sans-serif`;
+      while (packFontSize > 24 && ctx.measureText(packStr).width > maxWidth - 52) {
+        packFontSize -= 2;
+        ctx.font = `bold ${packFontSize}px Inter, sans-serif`;
+      }
+      const pillW = Math.min(maxWidth, Math.max(440, ctx.measureText(packStr).width + 56));
+      ctx.fillStyle = primary;
+      ctx.fillRect(56, 650, pillW, 78);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(packStr, 82, 700, pillW - 52);
+
+      ctx.fillStyle = '#0F172A';
+      for (let bx = 56; bx < 340; bx += 14) {
+        const bw = (bx % 28 === 0) ? 8 : 4;
+        ctx.fillRect(bx, 795, bw, 76);
+      }
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 22px monospace';
+      ctx.fillText('LOT: AH-2609 · EXP: 2029', 56, 910);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = 8;
+      return tex;
+    }
+
+    function createDashShadowTex() {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const g = c.getContext('2d');
+      const grad = g.createRadialGradient(128, 128, 12, 128, 128, 120);
+      grad.addColorStop(0, 'rgba(3, 17, 41, 0.55)');
+      grad.addColorStop(0.55, 'rgba(3, 17, 41, 0.22)');
+      grad.addColorStop(1, 'rgba(3, 17, 41, 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 256, 256);
+      return new THREE.CanvasTexture(c);
+    }
+
+    function createDashCarton(w, h, d, boxMat, sideMat) {
+      const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        [sideMat, sideMat, sideMat, sideMat, boxMat, boxMat]
+      );
+      const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(w, h, d));
+      mesh.add(new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22 })));
+      return mesh;
+    }
+
+    function build3DProductMesh(packType, tex, primaryHex, accentHex) {
+      const group = new THREE.Group();
+      const primaryColor = new THREE.Color(primaryHex || '#113B7A');
+      const accentColor = new THREE.Color(accentHex || '#00A83E');
+
+      const boxMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.36, metalness: 0.04 });
+      const sideMat = new THREE.MeshStandardMaterial({ color: primaryColor, roughness: 0.42, metalness: 0.06 });
+      const clearGlassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xf8fafc, roughness: 0.06, metalness: 0.02,
+        clearcoat: 1.0, clearcoatRoughness: 0.05, reflectivity: 0.95,
+        transparent: true, opacity: 0.56
+      });
+      const liquidMat = new THREE.MeshPhysicalMaterial({
+        color: 0xdbeafe, roughness: 0.05, clearcoat: 0.8, transparent: true, opacity: 0.72
+      });
+      const lyoCakeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.85 });
+      const capMat = new THREE.MeshPhysicalMaterial({ color: accentColor, roughness: 0.24, metalness: 0.12, clearcoat: 0.6 });
+      const aluCrimpMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.22, metalness: 0.92 });
+      const rubberMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 });
+      const foilMat = new THREE.MeshStandardMaterial({ color: 0xdce4ee, roughness: 0.22, metalness: 0.85 });
+      const pvcDomeMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, clearcoat: 1.0, transparent: true, opacity: 0.42 });
+      const trayMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.45 });
+
+      const shadowDisc = new THREE.Mesh(
+        new THREE.CircleGeometry(1.9, 48),
+        new THREE.MeshBasicMaterial({ map: createDashShadowTex(), transparent: true, depthWrite: false })
+      );
+      shadowDisc.rotation.x = -Math.PI / 2;
+      shadowDisc.position.y = -1.22;
+      group.add(shadowDisc);
+
+      if (packType === 'carton-blister') {
+        const carton = createDashCarton(2.3, 1.42, 0.68, boxMat, sideMat);
+        carton.position.set(0, 0.32, -0.2);
+        group.add(carton);
+
+        const blister = new THREE.Group();
+        blister.add(new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.04, 0.92), foilMat));
+        const tabletMat1 = new THREE.MeshPhysicalMaterial({ color: accentColor, roughness: 0.25, clearcoat: 0.5 });
+        const tabletMat2 = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.25, clearcoat: 0.5 });
+        for (let r = -0.22; r <= 0.22; r += 0.44) {
+          for (let c = -0.76; c <= 0.76; c += 0.38) {
+            const pill = new THREE.Mesh(new THREE.SphereGeometry(0.115, 20, 16), (Math.round(c * 10) % 2 === 0) ? tabletMat1 : tabletMat2);
+            pill.scale.set(1.0, 0.46, 1.0);
+            pill.position.set(c, 0.065, r);
+            blister.add(pill);
+            const dome = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 14, 0, Math.PI * 2, 0, Math.PI / 2), pvcDomeMat);
+            dome.scale.set(1.0, 0.72, 1.0);
+            dome.position.set(c, 0.02, r);
+            blister.add(dome);
+          }
+        }
+        blister.position.set(0, -0.68, 0.45);
+        blister.rotation.x = -0.22;
+        group.add(blister);
+      } else if (packType === 'ampoule-box') {
+        const carton = createDashCarton(2.74, 1.36, 0.68, boxMat, sideMat);
+        carton.position.set(0, 0.42, -0.24);
+        group.add(carton);
+
+        const tray = new THREE.Group();
+        tray.add(new THREE.Mesh(new THREE.BoxGeometry(2.64, 0.12, 0.92), trayMat));
+        const ampGeo = new THREE.LatheGeometry([
+          new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.11, 0.0),
+          new THREE.Vector2(0.145, 0.04), new THREE.Vector2(0.145, 0.56),
+          new THREE.Vector2(0.115, 0.68), new THREE.Vector2(0.052, 0.78),
+          new THREE.Vector2(0.052, 0.85), new THREE.Vector2(0.088, 0.96),
+          new THREE.Vector2(0.072, 1.09), new THREE.Vector2(0.018, 1.24),
+          new THREE.Vector2(0.0, 1.27)
+        ], 32);
+        for (let i = 0; i < 10; i++) {
+          const amp = new THREE.Group();
+          amp.add(new THREE.Mesh(ampGeo, clearGlassMat));
+          const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.125, 0.125, 0.46, 20), liquidMat);
+          liq.position.y = 0.27;
+          const lbl = new THREE.Mesh(new THREE.CylinderGeometry(0.148, 0.148, 0.42, 24, 1, true), boxMat);
+          lbl.position.y = 0.30;
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.056, 0.012, 12, 24), capMat);
+          ring.rotation.x = Math.PI / 2;
+          ring.position.y = 0.81;
+          amp.add(liq, lbl, ring);
+          amp.scale.set(0.76, 0.92, 0.76);
+          amp.position.set((i - 4.5) * 0.245, -0.40, 0);
+          amp.rotation.x = -0.28;
+          tray.add(amp);
+        }
+        tray.position.set(0, -0.35, 0.45);
+        group.add(tray);
+      } else if (packType === 'vial-carton') {
+        const carton = createDashCarton(1.18, 2.02, 1.18, boxMat, sideMat);
+        carton.position.set(-0.36, -0.05, -0.1);
+        group.add(carton);
+
+        const vial = new THREE.Group();
+        const vialGeo = new THREE.LatheGeometry([
+          new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.36, 0.0),
+          new THREE.Vector2(0.42, 0.06), new THREE.Vector2(0.42, 0.96),
+          new THREE.Vector2(0.38, 1.08), new THREE.Vector2(0.22, 1.18),
+          new THREE.Vector2(0.22, 1.32), new THREE.Vector2(0.27, 1.36),
+          new THREE.Vector2(0.27, 1.42), new THREE.Vector2(0.18, 1.42)
+        ], 36);
+        vial.add(new THREE.Mesh(vialGeo, clearGlassMat));
+        const cake = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.42, 28), lyoCakeMat);
+        cake.position.y = 0.24;
+        const label = new THREE.Mesh(new THREE.CylinderGeometry(0.425, 0.425, 0.74, 32, 1, true), boxMat);
+        label.position.y = 0.52;
+        const stopper = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.19, 0.14, 24), rubberMat);
+        stopper.position.y = 1.42;
+        const crimp = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.16, 28), aluCrimpMat);
+        crimp.position.y = 1.44;
+        const flipCap = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.09, 28), capMat);
+        flipCap.position.y = 1.56;
+        vial.add(cake, label, stopper, crimp, flipCap);
+        vial.position.set(0.45, -0.82, 0.35);
+        group.add(vial);
+      } else {
+        const jarGroup = new THREE.Group();
+        const jarGeo = new THREE.LatheGeometry([
+          new THREE.Vector2(0.0, 0.0), new THREE.Vector2(0.76, 0.0),
+          new THREE.Vector2(0.84, 0.10), new THREE.Vector2(0.84, 1.38),
+          new THREE.Vector2(0.78, 1.52), new THREE.Vector2(0.68, 1.60),
+          new THREE.Vector2(0.68, 1.76), new THREE.Vector2(0.0, 1.76)
+        ], 36);
+        jarGroup.add(new THREE.Mesh(jarGeo, clearGlassMat));
+        const wrap = new THREE.Mesh(new THREE.CylinderGeometry(0.848, 0.848, 0.98, 36, 1, true), boxMat);
+        wrap.position.y = 0.74;
+        const gummyColors = [accentColor, new THREE.Color('#F59E0B'), new THREE.Color('#EF4444')];
+        for (let g = 0; g < 14; g++) {
+          const gm = new THREE.Mesh(
+            new THREE.SphereGeometry(0.16, 14, 14),
+            new THREE.MeshPhysicalMaterial({ color: gummyColors[g % 3], roughness: 0.28, clearcoat: 0.7 })
+          );
+          const angle = g * 1.9;
+          const rad = 0.25 + (g % 3) * 0.16;
+          gm.position.set(Math.cos(angle) * rad, 0.22 + Math.floor(g / 4) * 0.22, Math.sin(angle) * rad);
+          gm.scale.set(1.1, 0.8, 1.0);
+          jarGroup.add(gm);
+        }
+        const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.74, 0.76, 0.30, 36), capMat);
+        lid.position.y = 1.78;
+        const lidRing = new THREE.Mesh(new THREE.CylinderGeometry(0.77, 0.77, 0.06, 36), aluCrimpMat);
+        lidRing.position.y = 1.66;
+        jarGroup.add(wrap, lid, lidRing);
+        jarGroup.position.set(0, -0.95, 0);
+        group.add(jarGroup);
+      }
+      return group;
+    }
+
+    function initDash3D() {
+      const canvas = document.getElementById('dash-3d-canvas');
+      if (!canvas || typeof THREE === 'undefined') return null;
+
+      const w = canvas.clientWidth || 460;
+      const h = canvas.clientHeight || 300;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+      camera.position.set(0, 0.42, 4.6);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(w, h, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+
+      if (typeof THREE.PMREMGenerator === 'function') {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x091a38);
+        const topSoftbox = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+        topSoftbox.position.set(0, 8, 0);
+        topSoftbox.rotation.x = Math.PI / 2;
+        const leftSoftbox = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshBasicMaterial({ color: 0xdbeafe }));
+        leftSoftbox.position.set(-8, 3, 4);
+        leftSoftbox.lookAt(0, 0, 0);
+        const rightRim = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ color: 0xbbf7d0 }));
+        rightRim.position.set(8, 2, -2);
+        rightRim.lookAt(0, 0, 0);
+        envScene.add(topSoftbox, leftSoftbox, rightRim);
+        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+      }
+
+      scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(4, 7, 5);
+      scene.add(key);
+      const fill = new THREE.DirectionalLight(0xe0f2fe, 0.55);
+      fill.position.set(-5, 2, 4);
+      scene.add(fill);
+      const rim = new THREE.DirectionalLight(0x00a83e, 0.55);
+      rim.position.set(-4, -2, -3);
+      scene.add(rim);
+
+      const root = new THREE.Group();
+      scene.add(root);
+
+      let dragging = false, prevX = 0, prevY = 0;
+      let rotY = 0.35, rotX = 0.14;
+
+      canvas.addEventListener('pointerdown', (e) => { dragging = true; prevX = e.clientX; prevY = e.clientY; });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        rotY += (e.clientX - prevX) * 0.01;
+        rotX += (e.clientY - prevY) * 0.01;
+        rotX = Math.max(-0.8, Math.min(0.8, rotX));
+        prevX = e.clientX;
+        prevY = e.clientY;
+      });
+
+      function tick() {
+        requestAnimationFrame(tick);
+        if (!dragging) rotY += 0.004;
+        root.rotation.y += (rotY - root.rotation.y) * 0.12;
+        root.rotation.x += (rotX - root.rotation.x) * 0.12;
+        renderer.render(scene, camera);
+      }
+      tick();
+      return { root };
+    }
+
+    function inspectDesign3D(id) {
+      const d = savedDesigns.find(x => x.id === id) || savedDesigns[0];
+      if (!d) return;
+      selectedDesignId = d.id;
+
+      document.getElementById('dash-3d-brand-hud').textContent = d.brand;
+      document.getElementById('dash-3d-status').textContent = (d.status || 'SAVED').toUpperCase();
+      document.getElementById('dash-3d-title').textContent = d.brand;
+      document.getElementById('dash-3d-meta').textContent = `${d.generic} · ${d.pack}`;
+      const studioLink = document.getElementById('dash-edit-studio-link');
+      if (studioLink) {
+        studioLink.href = `../products/ProductExplorer3D.html?product=${encodeURIComponent(d.id)}#private-label-studio`;
+      }
+
+      if (dashStage) {
+        while (dashStage.root.children.length) dashStage.root.remove(dashStage.root.children[0]);
+        const tex = createPackTexture(d.brand, d.generic, d.pack, d.primary, d.accent, d.layout, d.lang);
+        dashStage.root.add(build3DProductMesh(d.packType, tex, d.primary, d.accent));
+      }
+      renderSavedDesigns();
+    }
+
+    function filterSavedDesigns(type, btn) {
+      activeFilter = type;
+      document.querySelectorAll('.dash-filter-btn').forEach(b => {
+        b.className = 'dash-filter-btn px-3 py-1.5 rounded bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm';
+      });
+      btn.className = 'dash-filter-btn px-3 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-sm';
+      renderSavedDesigns();
+    }
+
+    function toggleShowAllDesigns() {
+      showAllDesigns = !showAllDesigns;
+      renderSavedDesigns();
+    }
+
+    function inspectAndScrollTo3D(id) {
+      inspectDesign3D(id);
+      const sec = document.getElementById('saved-designs-section');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderSavedDesigns() {
+      const grid = document.getElementById('dash-designs-grid');
+      const q = (document.getElementById('dash-search')?.value || '').trim().toLowerCase();
+      document.getElementById('kpi-saved-count').textContent = savedDesigns.length;
+
+      const filtered = savedDesigns.filter(d => {
+        const matchType = activeFilter === 'all' || d.packType === activeFilter;
+        const matchQuery = !q || d.brand.toLowerCase().includes(q) || d.generic.toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
+
+      const showAllWrap = document.getElementById('dash-show-all-wrap');
+      const countSummary = document.getElementById('dash-count-summary');
+      const showAllBtn = document.getElementById('dash-show-all-btn');
+
+      if (!filtered.length) {
+        if (showAllWrap) showAllWrap.hidden = true;
+        grid.innerHTML = `
+          <div class="sm:col-span-2 rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant">inventory_2</span>
+            <p class="font-title text-title-md text-light-on-surface">No matching saved designs</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Clear your filter or create a new custom pack in the 3D Studio.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const isFiltering = activeFilter !== 'all' || q.length > 0;
+      const visible = (showAllDesigns || isFiltering) ? filtered : filtered.slice(0, 6);
+      if (showAllWrap) {
+        showAllWrap.hidden = filtered.length <= 6 && !isFiltering;
+      }
+      if (countSummary) {
+        countSummary.textContent = `Showing ${visible.length} of ${filtered.length} products`;
+      }
+      if (showAllBtn) {
+        showAllBtn.textContent = showAllDesigns ? 'Show Compact View (6)' : `Show All ${filtered.length} Products`;
+      }
+
+      const safeEsc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      grid.innerHTML = visible.map(d => {
+        const active = d.id === selectedDesignId;
+        const safeId = safeEsc(d.id);
+        const safeBrand = safeEsc(d.brand);
+        const safeGeneric = safeEsc(d.generic);
+        const safePack = safeEsc(d.pack);
+        return `
+          <article class="rounded-md bg-light-surface-container-lowest border ${active ? 'border-2 border-clinical-teal shadow-md' : 'border-light-outline-variant'} p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-light-on-surface">${safeBrand}</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant">${safeGeneric} · ${safePack}</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+              <button type="button" onclick="inspectDesign3D('${safeId}')" class="flex-1 py-2 px-3 rounded ${active ? 'bg-clinical-teal text-on-clinical-teal' : 'bg-light-primary text-light-on-primary'} font-label text-label-sm hover:opacity-95">
+                ${active ? 'Inspecting 3D' : 'Inspect in 3D'}
+              </button>
+              <button type="button" onclick="openQuoteModal('Saved Design Quote: ${safeBrand}')" aria-label="Quote ${safeBrand}" class="py-2 px-3 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface hover:bg-light-surface-container">
+                Quote
+              </button>
+              ${!d.isDefault ? `
+                <button type="button" onclick="deleteCustomDesign('${safeId}')" aria-label="Delete ${safeBrand}" class="p-2 rounded border border-light-outline-variant text-error hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-[16px]">delete</span>
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openQuoteModal(scope) {
+      document.getElementById('q-scope').value = scope;
+      document.getElementById('quote-success-msg').hidden = true;
+      document.getElementById('quote-modal').hidden = false;
+    }
+    function closeQuoteModal() {
+      document.getElementById('quote-modal').hidden = true;
+    }
+    function handleQuoteSubmit(e) {
+      e.preventDefault();
+      const scope = document.getElementById('q-scope').value || 'Partner Batch Quote';
+      const company = document.getElementById('q-company').value || '';
+      const email = document.getElementById('q-email').value || '';
+      const notes = document.getElementById('q-notes').value || '';
+      const subject = encodeURIComponent(`Aspirin Healthcare Partner Quote: ${scope}`);
+      const body = encodeURIComponent(`Company / Ministry: ${company}\nWork Email: ${email}\nEnquiry Scope: ${scope}\nBatch Volume / Target Country: ${notes}`);
+      const mailtoHref = `mailto:info@aspirinhealthcare.com,export@aspirinhealthcare.com?subject=${subject}&body=${body}`;
+      const fallback = document.getElementById('quote-mailto-fallback');
+      if (fallback) fallback.href = mailtoHref;
+      document.getElementById('quote-success-msg').hidden = false;
+    }
+
+    const PARTNER_PROFILES = {
+      'MEDLINK-2026': {
+        badge: 'B2B PARTNER PORTAL · MEDLINK PHARMA IMPORTS (WEST AFRICA)',
+        company: 'MedLink Pharma Imports',
+        email: 'procurement@medlink-wa.com',
+        dossiers: [
+          {
+            brand: 'DICLOFIN 75 mg/3 mL',
+            spec: '10 x 3 mL Ampoules · FR/EN',
+            authority: 'Senegal (ARP) & Gambia (MCA)',
+            modules: 'M1–M5 Complete',
+            stage: 'Registered · Batch Ready',
+            stageClass: 'bg-dark-secondary-container text-dark-on-secondary-container',
+            actionLabel: 'Reorder Batch',
+            actionScope: 'Reorder DICLOFIN 75 mg/3 mL (Senegal/Gambia)'
+          },
+          {
+            brand: 'AZITHRO-ASP 500',
+            spec: 'Sterile Vial + 10 mL WFI',
+            authority: 'Ethiopia (EFDA)',
+            modules: 'M1–M5 Filed',
+            stage: 'Artwork & QC Release',
+            stageClass: 'bg-dark-primary-container text-dark-on-primary-container',
+            actionLabel: 'Request COA',
+            actionScope: 'Dossier Status: AZITHRO-ASP 500 (EFDA)'
+          },
+          {
+            brand: 'TELMI-ASPIRIN 40',
+            spec: '15 x 2 Alu-Alu Blister',
+            authority: 'Cambodia (DDF)',
+            modules: 'M1–M5 Approved',
+            stage: 'In Production',
+            stageClass: 'bg-dark-secondary-container text-dark-on-secondary-container',
+            actionLabel: 'Track Dispatch',
+            actionScope: 'Dispatch Update: TELMI-ASPIRIN 40 (Cambodia)'
+          }
+        ]
+      },
+      'MEKONG-2026': {
+        badge: 'B2B PARTNER PORTAL · MEKONG HEALTH GROUP (CAMBODIA / SE ASIA)',
+        company: 'Mekong Health Group',
+        email: 'regulatory@mekonghealth.kh',
+        dossiers: [
+          {
+            brand: 'TELMI-ASPIRIN 40',
+            spec: '15 x 2 Alu-Alu Blister · KH/EN',
+            authority: 'Cambodia (DDF)',
+            modules: 'M1–M5 Approved',
+            stage: 'In Production · QC Pass',
+            stageClass: 'bg-dark-secondary-container text-dark-on-secondary-container',
+            actionLabel: 'Track Dispatch',
+            actionScope: 'Dispatch Update: TELMI-ASPIRIN 40 (Cambodia DDF)'
+          },
+          {
+            brand: 'BIOME-16 GUMMIES',
+            spec: '60 Gummies Jar · ASEAN',
+            authority: 'Vietnam (DAV) & Cambodia (DDF)',
+            modules: 'FS / COA Verified',
+            stage: 'Ready for Shipment',
+            stageClass: 'bg-dark-secondary-container text-dark-on-secondary-container',
+            actionLabel: 'Book FCL Slot',
+            actionScope: 'Shipment Booking: BIOME-16 GUMMIES (SE Asia)'
+          },
+          {
+            brand: 'CEFTAZ-ASP 1G',
+            spec: 'Beta-Lactam Vial + WFI',
+            authority: 'Myanmar (FDA)',
+            modules: 'M1–M5 Under Review',
+            stage: 'MoH Query Response Sent',
+            stageClass: 'bg-dark-primary-container text-dark-on-primary-container',
+            actionLabel: 'View Query Log',
+            actionScope: 'Dossier Query Status: CEFTAZ-ASP 1G (Myanmar FDA)'
+          }
+        ]
+      }
+    };
+
+    const PARTNER_STORAGE_KEY = 'aspirin_partner_session_v1';
+    let partnerLocked = false;
+    let activePartnerCode = 'MEDLINK-2026';
+
+    function renderPartnerDossiers(profile) {
+      const tbody = document.getElementById('dossier-table-body');
+      if (!tbody || !profile) return;
+      tbody.innerHTML = profile.dossiers.map(row => `
+        <tr>
+          <td class="px-gutter-lg py-4">
+            <span class="block font-title text-title-md text-dark-on-surface">${row.brand}</span>
+            <span class="block font-mono text-mono-sm text-dark-on-surface-variant">${row.spec}</span>
+          </td>
+          <td class="px-gutter-lg py-4 text-dark-on-surface">${row.authority}</td>
+          <td class="px-gutter-lg py-4 font-mono text-mono-sm text-dark-secondary">${row.modules}</td>
+          <td class="px-gutter-lg py-4">
+            <span class="px-2.5 py-1 rounded-full ${row.stageClass} font-mono text-mono-sm">${row.stage}</span>
+          </td>
+          <td class="px-gutter-lg py-4 text-right">
+            <button type="button" onclick="openQuoteModal('${row.actionScope.replace(/'/g, '')}')" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant font-label text-label-sm text-dark-on-surface hover:border-clinical-teal">
+              ${row.actionLabel}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function applyPartnerUIState() {
+      const badge = document.getElementById('partner-portal-badge');
+      const pill = document.getElementById('partner-auth-pill');
+      const authBtnLabel = document.getElementById('partner-auth-btn-label');
+      const lockedCard = document.getElementById('dossier-locked-card');
+      const tableWrap = document.getElementById('dossier-table-wrap');
+      const lockToggleLabel = document.getElementById('dossier-lock-toggle-label');
+      const qCompany = document.getElementById('q-company');
+      const qEmail = document.getElementById('q-email');
+
+      if (partnerLocked) {
+        if (badge) badge.textContent = 'B2B PARTNER PORTAL · GUEST PREVIEW (LOCKED)';
+        if (pill) {
+          pill.textContent = 'LOCKED · SIGN IN REQUIRED';
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-dark-surface-container border border-dark-outline-variant text-cta-amber font-mono text-mono-sm';
+        }
+        if (authBtnLabel) authBtnLabel.textContent = 'Partner Sign-In';
+        if (lockedCard) lockedCard.hidden = false;
+        if (tableWrap) tableWrap.hidden = true;
+        if (lockToggleLabel) lockToggleLabel.textContent = 'Unlock Dossier View';
+      } else {
+        const profile = PARTNER_PROFILES[activePartnerCode] || PARTNER_PROFILES['MEDLINK-2026'];
+        if (badge) badge.textContent = profile.badge;
+        if (pill) {
+          pill.textContent = 'VERIFIED PARTNER';
+          pill.className = 'px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-mono text-mono-sm';
+        }
+        if (authBtnLabel) authBtnLabel.textContent = 'Switch Partner / Lock';
+        if (lockedCard) lockedCard.hidden = true;
+        if (tableWrap) tableWrap.hidden = false;
+        if (lockToggleLabel) lockToggleLabel.textContent = 'Preview Locked View';
+        if (qCompany) qCompany.value = profile.company;
+        if (qEmail) qEmail.value = profile.email;
+        renderPartnerDossiers(profile);
+      }
+    }
+
+    function openPartnerModal() {
+      const err = document.getElementById('partner-login-error');
+      if (err) err.hidden = true;
+      const modal = document.getElementById('partner-login-modal');
+      if (modal) modal.hidden = false;
+    }
+
+    function closePartnerModal() {
+      const modal = document.getElementById('partner-login-modal');
+      if (modal) modal.hidden = true;
+    }
+
+    function fillDemoPartner(email, code) {
+      const emailEl = document.getElementById('p-email');
+      const codeEl = document.getElementById('p-code');
+      const err = document.getElementById('partner-login-error');
+      if (emailEl) emailEl.value = email;
+      if (codeEl) codeEl.value = code;
+      if (err) err.hidden = true;
+    }
+
+    function handlePartnerLogin(e) {
+      e.preventDefault();
+      const code = (document.getElementById('p-code')?.value || '').trim().toUpperCase();
+      const err = document.getElementById('partner-login-error');
+      if (!PARTNER_PROFILES[code]) {
+        if (err) err.hidden = false;
+        return;
+      }
+      activePartnerCode = code;
+      partnerLocked = false;
+      try {
+        window.localStorage.setItem(PARTNER_STORAGE_KEY, JSON.stringify({ locked: false, code }));
+      } catch (ex) { /* ignore opaque origin */ }
+      applyPartnerUIState();
+      closePartnerModal();
+    }
+
+    function lockPartnerPortal() {
+      partnerLocked = true;
+      try {
+        window.localStorage.setItem(PARTNER_STORAGE_KEY, JSON.stringify({ locked: true, code: activePartnerCode }));
+      } catch (ex) { /* ignore opaque origin */ }
+      applyPartnerUIState();
+    }
+
+    function togglePartnerLock() {
+      if (partnerLocked) {
+        openPartnerModal();
+      } else {
+        lockPartnerPortal();
+      }
+    }
+
+    function loadPartnerSession() {
+      try {
+        const raw = window.localStorage.getItem(PARTNER_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.locked === 'boolean') partnerLocked = parsed.locked;
+          if (parsed && parsed.code && PARTNER_PROFILES[parsed.code]) activePartnerCode = parsed.code;
+        }
+      } catch (ex) { /* ignore opaque origin */ }
+      applyPartnerUIState();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadPartnerSession();
+      loadDesignsFromStorage();
+      dashStage = initDash3D();
+      inspectDesign3D(selectedDesignId);
+    });
+  </script>
+
+
+</body></html>

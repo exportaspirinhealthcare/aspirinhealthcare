@@ -1,0 +1,6 @@
+{
+  "name": "Aspirin Healthcare — Global Pharma CDMO & Export Portal",
+  "description": "Finished-product pharmaceutical manufacturer, exporter, private-label 3D packaging studio, and CTD/GMP partner serving 38+ countries from Vadodara, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

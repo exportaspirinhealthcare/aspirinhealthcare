@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://aspirinhealthcare.com/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://aspirinhealthcare.com/assets/aistudio/hero_product_aspirin_artemether_boxes_ab17a8be.jpeg</image:loc>
+      <image:title>Artemether 20mg + Lumefantrine 120mg Tablets</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aspirinhealthcare.com/assets/aistudio/product_artemether_boxes_46404e33.jpeg</image:loc>
+      <image:title>Artemether 80mg + Lumefantrine 480mg Tablets</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aspirinhealthcare.com/#catalog</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://aspirinhealthcare.com/#explorer</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aspirinhealthcare.com/#quality</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://aspirinhealthcare.com/#contact</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
