@@ -561,6 +561,14 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
 
 export type FeedbackRegionGroup = 'africa' | 'americas' | 'pacific-asia';
 
+export interface PartnerFeedbackPhoto {
+  src: string;
+  alt: string;
+  label: string;
+  caption?: string;
+  detail?: string;
+}
+
 export interface PartnerTestimonial {
   id: string;
   regionGroup: FeedbackRegionGroup;
@@ -572,9 +580,77 @@ export interface PartnerTestimonial {
   role: string;
   tone: 'primary' | 'secondary';
   featured?: boolean;
+  gallery?: PartnerFeedbackPhoto[];
 }
 
 export const PARTNER_TESTIMONIALS: PartnerTestimonial[] = [
+  {
+    id: 'mali-custom-tooling',
+    regionGroup: 'africa',
+    region: 'West Africa · Mali',
+    supplyType: 'Custom blister tooling & ACT supply',
+    products:
+      'Artemether 20 mg + Lumefantrine 120 mg · 1×6, 1×12, 1×18 & 1×24 custom blister packs',
+    quote:
+      '“When we requested custom blister formats for Artemether 20 mg + Lumefantrine 120 mg across 6, 12, 18, and 24 tablet packs, other manufacturers asked us to invest in the machine change parts upfront. Aspirin Healthcare’s management stepped in immediately—developing dedicated chain and blister change parts at their own commitment and delivering all four pack configurations on schedule. That kind of execution and partnership truly sets them apart.”',
+    name: 'Antimalarial Import Partner',
+    role: 'Mali · West Africa · Public & Private Distribution',
+    tone: 'primary',
+    featured: true,
+    gallery: [
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-28_at_2.42.46_PM__1__9e27fa06.jpeg',
+        alt: 'Artemether 20 mg + Lumefantrine 120 mg custom 1×6 tablet blister pack produced for Mali',
+        label: '1×6 Pack',
+        caption: 'Artemether 20 mg + Lumefantrine 120 mg — 1×6 Pack',
+        detail: 'Custom blister change-part sample supplied for Mali',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-28_at_2.42.47_PM__1__ef4a0f9a.jpeg',
+        alt: 'Artemether 20 mg + Lumefantrine 120 mg custom 1×12 tablet blister pack produced for Mali',
+        label: '1×12 Pack',
+        caption: 'Artemether 20 mg + Lumefantrine 120 mg — 1×12 Pack',
+        detail: 'Custom blister change-part sample supplied for Mali',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-28_at_2.42.47_PM_a5af4c59.jpeg',
+        alt: 'Artemether 20 mg + Lumefantrine 120 mg custom 1×18 tablet blister pack produced for Mali',
+        label: '1×18 Pack',
+        caption: 'Artemether 20 mg + Lumefantrine 120 mg — 1×18 Pack',
+        detail: 'Custom blister change-part sample supplied for Mali',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-12-28_at_2.42.46_PM_708ab051.jpeg',
+        alt: 'Artemether 20 mg + Lumefantrine 120 mg custom 1×24 tablet blister pack produced for Mali',
+        label: '1×24 Pack',
+        caption: 'Artemether 20 mg + Lumefantrine 120 mg — 1×24 Pack',
+        detail: 'Custom blister change-part sample supplied for Mali',
+      },
+    ],
+  },
+  {
+    id: 'gambia-calendar-pack',
+    regionGroup: 'africa',
+    region: 'West Africa · The Gambia',
+    supplyType: 'Custom calendar pack & tooling',
+    products:
+      'AMLOSPIN 10 (Amlodipine Besilate Tablets USP 10 mg) · 28 Tablets (2×14 calendar blister) · MCA Gambia',
+    quote:
+      '“To meet our patient-compliance and market requirements in The Gambia, we needed a complex 28-tablet calendar blister pack with day-of-week foil printing for AMLOSPIN 10 (Amlodipine Besilate 10 mg). Aspirin Healthcare engineered the dedicated calendar pack design, custom chain parts, and carton artwork—handling everything from tooling development to MCA-registered production and seamless delivery without a single hitch.”',
+    name: 'Cardiovascular Import Partner',
+    role: 'The Gambia · West Africa · Pharmacy & Retail Distribution',
+    tone: 'secondary',
+    featured: true,
+    gallery: [
+      {
+        src: '/assets/aistudio/amlospin_10_gambia.jpg',
+        alt: 'AMLOSPIN 10 (Amlodipine Besilate Tablets USP 10 mg) custom 28-tablet calendar blister pack and carton supplied for The Gambia',
+        label: '28 Tablets · 2×14 Calendar Pack',
+        caption: 'AMLOSPIN 10 — Amlodipine Besilate Tablets USP 10 mg',
+        detail: 'Custom 28-tablet calendar pack (SUN–SAT foil) · Supplied for The Gambia',
+      },
+    ],
+  },
   {
     id: 'papua-new-guinea',
     regionGroup: 'pacific-asia',
