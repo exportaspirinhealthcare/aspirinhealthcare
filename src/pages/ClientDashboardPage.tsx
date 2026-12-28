@@ -1,6 +1,5 @@
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  BadgeCheck,
   Lock,
   LockOpen,
   PackageOpen,
@@ -10,8 +9,9 @@ import {
   X,
 } from 'lucide-react';
 import { Pack3DViewer } from '../components/Pack3DViewer';
+import { PartnerFeedbackSection } from '../components/PartnerFeedbackSection';
 import { SafeImage } from '../components/SafeImage';
-import { PARTNER_PROFILES, PARTNER_TESTIMONIALS } from '../data/company';
+import { PARTNER_PROFILES } from '../data/company';
 import {
   DEFAULT_SAVED_DESIGNS,
   HD_PORTFOLIO_ITEMS,
@@ -579,46 +579,8 @@ export function ClientDashboardPage({
         </div>
       </section>
 
-      {/* 5. PARTNER TESTIMONIALS */}
-      <section className="bg-light-surface text-light-on-surface py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
-          <div className="flex flex-col gap-1">
-            <span className="font-mono text-xs text-light-secondary">GLOBAL IMPORTER TRUST</span>
-            <h2 className="font-headline font-semibold text-2xl sm:text-3xl text-light-on-surface">
-              Verified Partner Feedback
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PARTNER_TESTIMONIALS.map((item) => (
-              <article
-                key={item.name}
-                className="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col justify-between gap-5"
-              >
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] ${
-                        item.tone === 'primary'
-                          ? 'bg-light-primary-container text-light-on-primary-container'
-                          : 'bg-light-secondary-container text-light-on-secondary-container'
-                      }`}
-                    >
-                      {item.region}
-                    </span>
-                    <BadgeCheck className="w-5 h-5 text-light-secondary shrink-0" aria-hidden="true" />
-                  </div>
-                  <p className="text-[15px] leading-6 text-light-on-surface">{item.quote}</p>
-                </div>
-                <div className="pt-4 border-t border-light-outline-variant flex flex-col gap-0.5">
-                  <span className="text-sm font-semibold text-light-on-surface">{item.name}</span>
-                  <span className="text-xs text-light-on-surface-variant">{item.role}</span>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 5. VERIFIED PARTNER FEEDBACK */}
+      <PartnerFeedbackSection onOpenQuote={onOpenQuote} surface="light" />
 
       {/* PARTNER ACCESS CODE MODAL */}
       {loginModalOpen && (

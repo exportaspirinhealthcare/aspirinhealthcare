@@ -42,6 +42,7 @@ const DOSAGE_OPTIONS = [
   { value: 'Vial', label: 'Dry Powder Vials' },
   { value: 'LVP Bottle', label: 'LVP Bottles' },
   { value: 'Gummies', label: 'Gummies' },
+  { value: 'Sachet', label: 'Sachets' },
   { value: 'Effervescent', label: 'Effervescent' },
   { value: 'Liquid Wash', label: 'Liquid Wash' },
   { value: 'Oral Suspension', label: 'Oral Suspension' },
@@ -49,9 +50,11 @@ const DOSAGE_OPTIONS = [
 ];
 
 const PACK_ARCHITECTURE_OPTIONS: { value: PackType; label: string }[] = [
-  { value: 'carton-blister', label: 'Tablet Carton + Blister Strip' },
+  { value: 'vial-carton', label: 'Sterile Injection Vial + Carton' },
+  { value: 'carton-blister', label: 'Tablet Carton + Foil Blister Strip' },
+  { value: 'strip-4x4', label: 'Effervescent Foil Strip (4 x 4) + Carton' },
+  { value: 'sachet-box', label: 'Oral Jelly Sachet + Display Box' },
   { value: 'ampoule-box', label: 'Ampoule Tray + Carton (10 x 3 mL)' },
-  { value: 'vial-carton', label: 'Sterile Vial + Carton' },
   { value: 'lvp-bottle', label: 'LVP IV Infusion Bottle' },
   { value: 'liquid-bottle', label: 'Syrup / Liquid Bottle + Carton' },
   { value: 'gummies-jar', label: 'Nutraceutical Gummies Jar' },
@@ -96,7 +99,9 @@ export function ProductExplorerPage({
                 ? 'nutraceuticals'
                 : d.packType === 'ortho-tray'
                   ? 'ortho-implants'
-                  : 'oral-solids',
+                  : d.packType === 'sachet-box'
+                    ? 'specialty'
+                    : 'oral-solids',
           form:
             d.packType === 'vial-carton'
               ? 'Vial'
@@ -108,12 +113,16 @@ export function ProductExplorerPage({
                     ? 'Gummies'
                     : d.packType === 'ortho-tray'
                       ? 'Ortho Implant Set'
-                      : 'Tablet',
+                      : d.packType === 'sachet-box'
+                        ? 'Sachet'
+                        : d.packType === 'strip-4x4'
+                          ? 'Effervescent'
+                          : 'Tablet',
           pack: d.pack || '10 x 10 Pack',
           division: 'CUSTOM 3D DESIGN',
           market: 'Global Export',
-          primary: d.primary || '#113B7A',
-          accent: d.accent || '#00A83E',
+          primary: d.primary || '#0B2545',
+          accent: d.accent || '#0D9488',
           layout: d.layout || 'clinical-band',
           packType: d.packType || 'carton-blister',
           photo: '',
@@ -129,17 +138,17 @@ export function ProductExplorerPage({
   const [selectedId, setSelectedId] = useState<string>(
     requestedProductId && allProducts.some((p) => p.id === requestedProductId)
       ? requestedProductId
-      : 'diclofin'
+      : 'ceftriaxone-1000'
   );
   const [isExploded, setIsExploded] = useState(false);
   const [brandDialogOpen, setBrandDialogOpen] = useState(false);
   const [customBrandInput, setCustomBrandInput] = useState('');
 
   // Studio state
-  const [stPackType, setStPackType] = useState<PackType>('carton-blister');
-  const [stBrand, setStBrand] = useState('CARDIO-PRO 40');
-  const [stGeneric, setStGeneric] = useState('Telmisartan Tablets USP 40 mg');
-  const [stPackSize, setStPackSize] = useState('15 x 2 Alu-Alu');
+  const [stPackType, setStPackType] = useState<PackType>('vial-carton');
+  const [stBrand, setStBrand] = useState('Ceftriaxone Injection 1000 mg');
+  const [stGeneric, setStGeneric] = useState('Ceftriaxone Sodium for Injection USP 1000 mg');
+  const [stPackSize, setStPackSize] = useState('1000 mg Vial + Carton');
   const [stLayout, setStLayout] = useState<LabelLayout>('clinical-band');
   const [stLang, setStLang] = useState('EN / FR');
   const [stPrimary, setStPrimary] = useState(STUDIO_COLORWAYS[0].primary);
@@ -251,8 +260,9 @@ export function ProductExplorerPage({
 
   const explorerBrandLabel = customBrandInput.trim() || currentProduct.name;
   const isHdPhoto =
-    currentProduct.photo &&
-    Object.values(HD_PORTFOLIO_ITEMS).some((i) => i.image === currentProduct.photo);
+    currentProduct.id === 'aspiforce' ||
+    (currentProduct.photo &&
+      Object.values(HD_PORTFOLIO_ITEMS).some((i) => i.image === currentProduct.photo));
 
   return (
     <div className="min-h-screen">
@@ -267,8 +277,8 @@ export function ProductExplorerPage({
               Inspect Formulations in 3D &amp; Brand Your Own Pack
             </h1>
             <p className="text-lg text-dark-on-surface-variant">
-              Rotate real-time 3D cartons, blisters, ampoule trays, sterile vials, and LVP infusion
-              bottles. Test your brand name, composition, colors, and pack architecture live.
+              Rotate WHO-aligned 3D cartons, sterile glass vials, tablet blisters, 4 × 4
+              effervescent foil strips, oral jelly sachets, and infusion bottles on a studio stage.
             </p>
           </div>
           <a
@@ -356,14 +366,14 @@ export function ProductExplorerPage({
 
           {/* Main 3D Stage + Spec Panel */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div className="lg:col-span-7 relative rounded-2xl bg-dark-surface-container-lowest border border-dark-on-surface/10 p-4 flex flex-col justify-between min-h-[460px]">
-              <div className="flex items-center justify-between gap-2 pb-2 z-10">
-                <span className="px-3 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant font-mono text-[11px] text-dark-secondary">
+            <div className="lg:col-span-7 relative rounded-2xl bg-white border border-slate-200/80 shadow-md p-4 flex flex-col justify-between min-h-[480px]">
+              <div className="flex items-center justify-between gap-2 pb-2.5 z-10">
+                <span className="font-mono text-[11px] font-medium text-[#0B2545]">
                   {customBrandInput.trim()
-                    ? `LIVE BRAND · ${customBrandInput.trim().toUpperCase()}`
-                    : '3D SPECIMEN · DRAG TO ORBIT'}
+                    ? `Live brand · ${customBrandInput.trim().toUpperCase()}`
+                    : 'Studio 3D scene · Drag to orbit · Scroll to zoom'}
                 </span>
-                <span className="px-2.5 py-1 rounded bg-dark-primary-container text-dark-on-primary-container font-mono text-[11px]">
+                <span className="px-2.5 py-1 rounded bg-[#0B2545] text-white font-mono text-[11px]">
                   {currentProduct.pack}
                 </span>
               </div>
@@ -379,26 +389,26 @@ export function ProductExplorerPage({
                 layout={currentProduct.layout}
                 lang={currentProduct.market.split(' ')[0]}
                 exploded={isExploded}
-                initialZ={4.6}
-                className="w-full h-[360px] sm:h-[400px]"
+                initialZ={4.8}
+                className="w-full h-[380px] sm:h-[420px] border border-slate-200/70"
                 ariaLabel={`Interactive 3D preview of ${explorerBrandLabel}`}
               />
 
               {/* Controls Bar (kept outside WebGL overlay so no backdrop-blur over canvas) */}
-              <div className="flex flex-col gap-2 pt-3 border-t border-dark-outline-variant">
+              <div className="flex flex-col gap-2 pt-3 border-t border-slate-200/80">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap gap-1.5">
                     <button
                       type="button"
                       onClick={() => explorerViewerRef.current?.resetCamera()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-xs font-semibold text-dark-on-surface hover:border-clinical-teal cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold text-[#0B2545] hover:border-[#0D9488] cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" /> Reset
                     </button>
                     <button
                       type="button"
                       onClick={() => explorerViewerRef.current?.zoomBy(0.85)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-xs font-semibold text-dark-on-surface hover:border-clinical-teal cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold text-[#0B2545] hover:border-[#0D9488] cursor-pointer"
                       aria-label="Zoom in"
                     >
                       <ZoomIn className="w-3.5 h-3.5" />
@@ -406,7 +416,7 @@ export function ProductExplorerPage({
                     <button
                       type="button"
                       onClick={() => explorerViewerRef.current?.zoomBy(1.18)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-xs font-semibold text-dark-on-surface hover:border-clinical-teal cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded bg-slate-100 border border-slate-200 text-xs font-semibold text-[#0B2545] hover:border-[#0D9488] cursor-pointer"
                       aria-label="Zoom out"
                     >
                       <ZoomOut className="w-3.5 h-3.5" />
@@ -418,8 +428,8 @@ export function ProductExplorerPage({
                       onClick={() => setBrandDialogOpen((prev) => !prev)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold cursor-pointer ${
                         brandDialogOpen
-                          ? 'bg-clinical-teal text-on-clinical-teal'
-                          : 'bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-clinical-teal'
+                          ? 'bg-[#0B2545] text-white'
+                          : 'bg-slate-100 border border-slate-200 text-[#0B2545] hover:border-[#0D9488]'
                       }`}
                     >
                       <Edit3 className="w-3.5 h-3.5" /> Try Your Brand Name
@@ -427,7 +437,7 @@ export function ProductExplorerPage({
                     <button
                       type="button"
                       onClick={() => setIsExploded((prev) => !prev)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-clinical-teal text-on-clinical-teal text-xs font-semibold hover:opacity-95 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded bg-[#0D9488] text-white text-xs font-semibold hover:opacity-95 cursor-pointer"
                     >
                       <Layers className="w-3.5 h-3.5" />
                       {isExploded ? 'Assemble Pack' : 'Explode Pack'}
@@ -436,19 +446,19 @@ export function ProductExplorerPage({
                 </div>
 
                 {brandDialogOpen && (
-                  <div className="rounded-md bg-dark-surface-container-low border border-clinical-teal p-3 flex flex-wrap items-center justify-between gap-2">
+                  <div className="rounded-md bg-slate-50 border border-[#0D9488] p-3 flex flex-wrap items-center justify-between gap-2">
                     <input
                       type="text"
                       maxLength={28}
                       value={customBrandInput}
                       onChange={(e) => setCustomBrandInput(e.target.value)}
                       placeholder="Type your custom brand name..."
-                      className="flex-1 min-w-[200px] rounded bg-midnight-navy border border-dark-outline-variant px-3 py-1.5 text-sm font-semibold text-dark-on-surface focus:outline-none focus:ring-2 focus:ring-clinical-teal"
+                      className="flex-1 min-w-[200px] rounded bg-white border border-slate-300 px-3 py-1.5 text-sm font-semibold text-[#0B2545] focus:outline-none focus:ring-2 focus:ring-[#0D9488]"
                     />
                     <button
                       type="button"
                       onClick={() => setCustomBrandInput('')}
-                      className="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-xs font-semibold text-dark-on-surface-variant hover:text-dark-on-surface cursor-pointer"
+                      className="px-3 py-1.5 rounded bg-white border border-slate-300 text-xs font-semibold text-slate-600 hover:text-[#0B2545] cursor-pointer"
                     >
                       Reset Default
                     </button>
@@ -779,12 +789,12 @@ export function ProductExplorerPage({
             </div>
 
             {/* Live Studio 3D Stage */}
-            <div className="lg:col-span-7 rounded-2xl bg-dark-surface-container-lowest border border-dark-on-surface/10 p-5 flex flex-col justify-between gap-4">
+            <div className="lg:col-span-7 rounded-2xl bg-white border border-slate-200/80 shadow-md p-5 flex flex-col justify-between gap-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="font-mono text-xs text-dark-secondary">
-                  LIVE STUDIO PREVIEW · DRAG TO ORBIT
+                <span className="font-mono text-xs font-medium text-[#0B2545]">
+                  Live studio preview · Drag to orbit
                 </span>
-                <span className="px-3 py-1 rounded bg-dark-surface-container border border-dark-outline-variant font-mono text-xs text-dark-on-surface">
+                <span className="px-3 py-1 rounded bg-[#0B2545] font-mono text-xs text-white">
                   {stBrand || 'BRAND NAME'} · {stPackSize || '10 x 10'}
                 </span>
               </div>
@@ -798,8 +808,8 @@ export function ProductExplorerPage({
                 accent={stAccent}
                 layout={stLayout}
                 lang={stLang}
-                initialZ={4.5}
-                className="w-full h-[380px] sm:h-[420px]"
+                initialZ={4.8}
+                className="w-full h-[380px] sm:h-[430px] border border-slate-200/70"
                 ariaLabel={`Live 3D studio preview of ${stBrand}`}
               />
             </div>

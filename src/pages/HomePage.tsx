@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Ship,
 } from 'lucide-react';
+import { PartnerFeedbackSection } from '../components/PartnerFeedbackSection';
 import { SafeImage } from '../components/SafeImage';
 import { FACILITY_IMAGES, HERO_SPECIMENS, WORLD_MAP_WHITE_URL } from '../data/assets';
 import {
@@ -700,6 +701,15 @@ export function HomePage({ language, onOpenQuote, onEditInStudio }: HomePageProp
                 </div>
 
                 <div className="pt-4 border-t border-light-on-surface/10 flex flex-col gap-1.5">
+                  <span className="text-xs font-medium text-light-on-surface">
+                    Supported markets
+                  </span>
+                  <p className="text-sm leading-6 text-light-on-surface-variant">
+                    {currentRegion.countries}
+                  </p>
+                </div>
+
+                <div className="pt-4 border-t border-light-on-surface/10 flex flex-col gap-1.5">
                   <span className="text-xs font-medium text-light-secondary">
                     Regulatory pathway
                   </span>
@@ -995,6 +1005,9 @@ export function HomePage({ language, onOpenQuote, onEditInStudio }: HomePageProp
           </div>
         </div>
       </section>
+
+      {/* 7. VERIFIED PARTNER FEEDBACK */}
+      <PartnerFeedbackSection onOpenQuote={onOpenQuote} surface="white" />
     </div>
   );
 }

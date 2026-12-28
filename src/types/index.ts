@@ -15,7 +15,9 @@ export type PackType =
   | 'lvp-bottle'
   | 'gummies-jar'
   | 'ortho-tray'
-  | 'liquid-bottle';
+  | 'liquid-bottle'
+  | 'sachet-box'
+  | 'strip-4x4';
 
 export type LabelLayout =
   | 'clinical-band'

@@ -189,9 +189,11 @@ export const EXPORT_REGIONS = [
     key: 'africa',
     tab: 'Africa',
     pill: 'Africa Hub Selected',
-    title: 'Africa (West, East & Southern)',
+    title: 'Africa (West, East, Central & Southern)',
     desc: 'Aspirin can provide all dosage forms—oral solid dosage, oral liquid dosage, injectable, hormonal, nutraceutical, and orthopedic implants—open for all regions with country-specific GMP approval.',
-    reg: 'CTD Modules 1–5 + COPP, FSC, country-specific GMP approval & bilingual French/English SmPC & carton artwork.',
+    countries:
+      "Côte d'Ivoire, Benin, Burkina Faso, Cameroon, Senegal, Gambia, Sierra Leone, Ghana, Nigeria, Guinea, Mali, Niger, Togo, Chad, Angola, Rwanda, Ethiopia, Kenya, Uganda, Tanzania, Zambia, Zimbabwe, Mozambique, South Africa, Namibia, Botswana",
+    reg: 'CTD Modules 1–5 + COPP, FSC, country-specific GMP approval & bilingual French/English/Portuguese SmPC & carton artwork.',
     hub: { x: 715, y: 455, qx: 815, qy: 310 },
   },
   {
@@ -200,16 +202,20 @@ export const EXPORT_REGIONS = [
     pill: 'LATAM Hub Selected',
     title: 'LATAM Markets',
     desc: 'Aspirin can provide all dosage forms—oral solid dosage, oral liquid dosage, injectable, hormonal, nutraceutical, and orthopedic implants—open for all regions with country-specific GMP approval.',
-    reg: 'INVIMA / COFEPRIS / ANMAT-aligned CTD dossier structures, country-specific GMP approval, and Spanish/Portuguese artwork.',
+    countries:
+      'Mexico, Colombia, Bolivia, Peru, Ecuador, Paraguay, Guatemala, Nicaragua, Honduras, El Salvador, Costa Rica, Panama',
+    reg: 'INVIMA / COFEPRIS / DIGEMID-aligned CTD dossier structures, country-specific GMP approval, and Spanish/Portuguese artwork.',
     hub: { x: 410, y: 490, qx: 660, qy: 260 },
   },
   {
     key: 'central-america',
-    tab: 'Central America',
-    pill: 'Central America Selected',
+    tab: 'Central America & Caribbean',
+    pill: 'Central America & Caribbean Selected',
     title: 'Central America & Caribbean',
     desc: 'Aspirin can provide all dosage forms—oral solid dosage, oral liquid dosage, injectable, hormonal, nutraceutical, and orthopedic implants—open for all regions with country-specific GMP approval.',
-    reg: 'RTCA-compliant registration dossiers, apostilled COPP, country-specific GMP approval, and Spanish serialization.',
+    countries:
+      'Guatemala, Nicaragua, Honduras, El Salvador, Costa Rica, Panama, Dominican Republic, Jamaica, Trinidad & Tobago, Haiti',
+    reg: 'RTCA-compliant registration dossiers, apostilled COPP, country-specific GMP approval, and Spanish/English serialization.',
     hub: { x: 295, y: 405, qx: 600, qy: 220 },
   },
   {
@@ -218,25 +224,28 @@ export const EXPORT_REGIONS = [
     pill: 'South America Selected',
     title: 'South America',
     desc: 'Aspirin can provide all dosage forms—oral solid dosage, oral liquid dosage, injectable, hormonal, nutraceutical, and orthopedic implants—open for all regions with country-specific GMP approval.',
+    countries: 'Colombia, Bolivia, Peru, Ecuador, Paraguay',
     reg: 'Full CMC Module 3 validation, bioequivalence references, country-specific GMP approval, and Spanish/Portuguese labeling.',
     hub: { x: 440, y: 535, qx: 680, qy: 290 },
   },
   {
     key: 'sea',
-    tab: 'South East Asia',
-    pill: 'South East Asia Selected',
-    title: 'South East Asia (ASEAN)',
+    tab: 'SE Asia & Pacific',
+    pill: 'SE Asia & Pacific Selected',
+    title: 'South East Asia & Pacific',
     desc: 'Aspirin can provide all dosage forms—oral solid dosage, oral liquid dosage, injectable, hormonal, nutraceutical, and orthopedic implants—open for all regions with country-specific GMP approval.',
-    reg: 'ASEAN Common Technical Dossier (ACTD) Parts I–IV with country-specific GMP approval and localizations.',
+    countries: 'Thailand, Laos, Cambodia, Vietnam, Myanmar, Philippines, Papua New Guinea',
+    reg: 'ASEAN Common Technical Dossier (ACTD) Parts I–IV with country-specific GMP approval, PNG NDoH support, and localizations.',
     hub: { x: 1058, y: 432, qx: 995, qy: 335 },
   },
   {
     key: 'cis',
     tab: 'CIS',
     pill: 'CIS Hub Selected',
-    title: 'CIS Region',
+    title: 'CIS & Central Asia',
     desc: 'Aspirin can provide all dosage forms—oral solid dosage, oral liquid dosage, injectable, hormonal, nutraceutical, and orthopedic implants—open for all regions with country-specific GMP approval.',
-    reg: 'EAEU CTD dossier format, Russian/Kazakh/Uzbek artwork, and country-specific GMP inspection readiness.',
+    countries: 'Tajikistan, Uzbekistan, Kazakhstan, Kyrgyzstan, Turkmenistan, Azerbaijan',
+    reg: 'EAEU CTD dossier format, Russian/Tajik/Kazakh/Uzbek artwork, and country-specific GMP inspection readiness.',
     hub: { x: 920, y: 208, qx: 950, qy: 275 },
   },
 ] as const;
@@ -550,44 +559,139 @@ export const PARTNER_PROFILES: Record<string, PartnerProfile> = {
   },
 };
 
-export const PARTNER_TESTIMONIALS = [
+export type FeedbackRegionGroup = 'africa' | 'americas' | 'pacific-asia';
+
+export interface PartnerTestimonial {
+  id: string;
+  regionGroup: FeedbackRegionGroup;
+  region: string;
+  supplyType: string;
+  products: string;
+  quote: string;
+  name: string;
+  role: string;
+  tone: 'primary' | 'secondary';
+  featured?: boolean;
+}
+
+export const PARTNER_TESTIMONIALS: PartnerTestimonial[] = [
   {
-    region: 'WEST AFRICA · SENEGAL',
-    tone: 'primary' as const,
+    id: 'papua-new-guinea',
+    regionGroup: 'pacific-asia',
+    region: 'Papua New Guinea',
+    supplyType: 'Antimalarial ACT supply',
+    products: 'Artemether + Lumefantrine 20/120 mg, 40/240 mg & 80/480 mg · 1×6, 1×12, 1×18, 1×24 blister packs',
     quote:
-      '“Aspirin Healthcare consolidated our entire oral solids, sterile ampoules, and bilingual French/English packaging into one FCL shipment. It cut our customs clearance time and landed cost substantially.”',
-    name: 'Dr. Amadou Diallo',
-    role: 'Managing Director · MedLink Pharma Imports',
+      '“Aspirin Healthcare supplied our full Artemether + Lumefantrine range in 20+120 mg, 40+240 mg, and 80+480 mg strengths across 1×6, 1×12, 1×18, and 1×24 blister packs. Consistent pack quality and dependable supply across every strength made tender fulfillment straightforward.”',
+    name: 'Import & Tender Partner',
+    role: 'Papua New Guinea · Antimalarial Distribution',
+    tone: 'primary',
+    featured: true,
   },
   {
-    region: 'EAST AFRICA · ETHIOPIA',
-    tone: 'secondary' as const,
+    id: 'sierra-leone',
+    regionGroup: 'africa',
+    region: 'Sierra Leone',
+    supplyType: 'NGO malaria program',
+    products: 'Artesunate injection · Artemether + Lumefantrine tablets · Antimalarial rapid test kits',
+    quote:
+      '“For our NGO malaria response program, Aspirin Healthcare supplied Artesunate injection, Artemether + Lumefantrine tablets, and antimalarial rapid diagnostic test kits together in one coordinated dispatch—saving valuable lead time on urgent field orders.”',
+    name: 'NGO Health Procurement Partner',
+    role: 'Sierra Leone · Humanitarian & Malaria Supply',
+    tone: 'secondary',
+    featured: true,
+  },
+  {
+    id: 'dominican-republic',
+    regionGroup: 'americas',
+    region: 'Dominican Republic',
+    supplyType: 'Full container (FCL)',
+    products: 'Multi-dosage finished medicines · Consolidated FCL export with full dossier & customs pack',
+    quote:
+      '“We imported a full container load of finished medicines from Aspirin Healthcare and received competitive factory pricing, fast delivery turnaround, and complete export documentation support right through port clearance.”',
+    name: 'Full-Container Import Partner',
+    role: 'Dominican Republic · Wholesale Pharmacy Trade',
+    tone: 'primary',
+  },
+  {
+    id: 'jamaica',
+    regionGroup: 'americas',
+    region: 'Jamaica',
+    supplyType: 'Injectables & wound care',
+    products: 'Hospital injectables range · Sodium Fusidate gauze patch',
+    quote:
+      '“Material quality across our range of sterile injectables and Sodium Fusidate gauze patches consistently met our hospital and pharmacy standards. Reliable batch finishing and careful export packing kept every shipment shelf-ready.”',
+    name: 'Hospital & Retail Supply Partner',
+    role: 'Jamaica · Caribbean Healthcare Distribution',
+    tone: 'secondary',
+  },
+  {
+    id: 'southern-africa',
+    regionGroup: 'africa',
+    region: 'Botswana, South Africa & Namibia',
+    supplyType: 'Sterile pre-filled syringes',
+    products: 'Enoxaparin injection (PFS — pre-filled syringes)',
+    quote:
+      '“Aspirin Healthcare reliably supplied Enoxaparin injection in pre-filled syringes (PFS) for our Southern Africa markets, maintaining strict sterile manufacturing standards, batch documentation, and clean cold-chain-ready export handling.”',
+    name: 'Regional Institutional Partner',
+    role: 'Botswana · South Africa · Namibia',
+    tone: 'primary',
+  },
+  {
+    id: 'senegal',
+    regionGroup: 'africa',
+    region: 'West Africa · Senegal',
+    supplyType: 'Consolidated FCL',
+    products: 'Oral solids · Sterile ampoules · Bilingual French/English packaging',
+    quote:
+      '“Aspirin Healthcare consolidated our oral solids, sterile ampoules, and bilingual French/English packaging into one FCL shipment. It reduced our customs clearance time and landed cost substantially.”',
+    name: 'Dr. Amadou Diallo',
+    role: 'Managing Director · MedLink Pharma Imports',
+    tone: 'secondary',
+  },
+  {
+    id: 'ethiopia',
+    regionGroup: 'africa',
+    region: 'East Africa · Ethiopia',
+    supplyType: 'Regulatory & tender supply',
+    products: 'Sterile vials · CTD M1–M5 dossiers · ICH Zone IVb stability data',
     quote:
       '“Their regulatory team guided our EFDA submission from M1–M5 compilation through artwork approval. Every sterile vial batch arrives with complete COA and Zone IVb stability documentation.”',
     name: 'Selamawit Bekele',
     role: 'Head of Regulatory & Tenders · Addis Care Distribution',
+    tone: 'primary',
   },
   {
-    region: 'SE ASIA · CAMBODIA',
-    tone: 'primary' as const,
+    id: 'cambodia',
+    regionGroup: 'pacific-asia',
+    region: 'SE Asia · Cambodia',
+    supplyType: 'Private label launch',
+    products: 'Telmisartan tablets · Probiotic gummies · 3D custom artwork',
     quote:
       '“The 3D Private Label Studio let our marketing team approve carton and blister artwork in days instead of weeks. We launched our Telmisartan and Probiotic Gummies line under one roof.”',
     name: 'Sokha Vann',
     role: 'Procurement Lead · Mekong Health Group',
+    tone: 'secondary',
   },
 ];
 
 export const REGIONAL_DESKS = [
   {
-    region: 'Africa',
-    markets: 'Senegal (ARP), Gambia (MCA), Ethiopia (EFDA), Kenya, Ghana, Nigeria',
+    region: 'Africa (West, East, Central & Southern)',
+    markets:
+      "Côte d'Ivoire, Benin, Burkina Faso, Cameroon, Senegal (ARP), Gambia (MCA), Sierra Leone, Ghana, Nigeria, Guinea, Mali, Niger, Togo, Chad, Angola, Rwanda, Ethiopia (EFDA), Kenya, Uganda, Tanzania, Zambia, Zimbabwe, Mozambique, South Africa, Namibia, Botswana",
   },
   {
-    region: 'South East Asia',
-    markets: 'Cambodia (DDF), Vietnam, Myanmar, Philippines',
+    region: 'South East Asia & Pacific',
+    markets: 'Thailand, Laos, Cambodia (DDF), Vietnam, Myanmar, Philippines, Papua New Guinea',
   },
   {
-    region: 'LATAM & CIS',
-    markets: 'Peru, Guatemala, Dominican Republic, Uzbekistan, Kazakhstan',
+    region: 'LATAM, Central America & Caribbean',
+    markets:
+      'Mexico, Colombia, Bolivia, Peru, Nicaragua, Honduras, Guatemala, Dominican Republic, Jamaica, El Salvador, Costa Rica, Panama, Ecuador, Trinidad & Tobago, Haiti, Paraguay',
+  },
+  {
+    region: 'CIS & Central Asia',
+    markets: 'Tajikistan, Uzbekistan, Kazakhstan, Kyrgyzstan, Turkmenistan, Azerbaijan',
   },
 ];

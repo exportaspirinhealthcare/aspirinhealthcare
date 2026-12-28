@@ -17,11 +17,11 @@ interface ContactPageProps {
 }
 
 const REGION_OPTIONS = [
-  'Africa (West, East & Southern)',
-  'South East Asia (ASEAN)',
-  'LATAM Markets',
-  'Central America & Caribbean',
-  'CIS / EAEU / Other',
+  'Africa (West, East, Central & Southern)',
+  'South East Asia & Pacific (ASEAN & PNG)',
+  'LATAM Markets (Mexico, Colombia, Bolivia, Peru, etc.)',
+  'Central America & Caribbean (Dominican Rep., Jamaica, etc.)',
+  'CIS & Central Asia (Tajikistan, Uzbekistan, Kazakhstan, etc.)',
 ];
 
 const ENQUIRY_TYPES = [
