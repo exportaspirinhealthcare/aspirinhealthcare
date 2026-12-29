@@ -656,9 +656,10 @@ export const PARTNER_TESTIMONIALS: PartnerTestimonial[] = [
     regionGroup: 'pacific-asia',
     region: 'Papua New Guinea',
     supplyType: 'Antimalarial ACT supply',
-    products: 'Artemether + Lumefantrine 20/120 mg, 40/240 mg & 80/480 mg · 1×6, 1×12, 1×18, 1×24 blister packs',
+    products:
+      'Artemether + Lumefantrine (20/120, 40/240 & 80/480 mg) · Antimalarial injectables · Malaria rapid diagnostic test kits',
     quote:
-      '“Aspirin Healthcare supplied our full Artemether + Lumefantrine range in 20+120 mg, 40+240 mg, and 80+480 mg strengths across 1×6, 1×12, 1×18, and 1×24 blister packs. Consistent pack quality and dependable supply across every strength made tender fulfillment straightforward.”',
+      '“We are highly satisfied with the services of Aspirin Healthcare. Their team is extremely supportive, professional, and cooperative throughout the process. They offer highly competitive pricing for Artemether + Lumefantrine and a wide range of antimalarial products, including injectables and malaria rapid diagnostic test kits. Their excellent product range, competitive pricing, and dedicated support make them a reliable business partner. We truly appreciate their commitment and look forward to a long-term business relationship. Highly recommended!”',
     name: 'Import & Tender Partner',
     role: 'Papua New Guinea · Antimalarial Distribution',
     tone: 'primary',
